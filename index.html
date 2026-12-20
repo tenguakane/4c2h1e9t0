@@ -126,6 +126,7 @@ h2.sec .more{margin-left:auto;font-family:var(--f-body);font-size:13px;font-weig
 @media (prefers-reduced-motion:reduce){.pop{animation:none}.pop svg path{animation:none;stroke-dashoffset:0}}
 
 .btn{border:0;border-radius:12px;padding:10px 14px;font-weight:700;background:var(--surface-2);color:var(--ink);font-size:14px}
+.btn:disabled{opacity:.45;cursor:default}
 .btn.pri{background:var(--accent);color:var(--accent-ink)}
 .btn.sm{padding:6px 10px;font-size:13px;border-radius:10px}
 .btn.ghost{background:none;border:1px solid var(--line)}
@@ -306,7 +307,7 @@ function dlist(id,vals){const u=[...new Set(vals.map(v=>String(v??"").trim()).fi
 
 /* ---------- state ---------- */
 const LS="svoy-schet-v1";
-const blank=()=>({v:1,currency:"₴",payments:[],debts:[],tasks:[],events:[],hb:{},hiddenHol:[],plog:[],updatedAt:0});
+const blank=()=>({v:1,currency:"₴",payments:[],debts:[],tasks:[],events:[],hb:{},hiddenHol:[],plog:[],bank:[],rate:1,updatedAt:0});
 let state=blank();
 try{const raw=localStorage.getItem(LS);if(raw){state=Object.assign(blank(),JSON.parse(raw));syncPts()}}catch(e){}
 let ui={tab:"home",payFilter:"all",debtFilter:"out",calY:new Date().getFullYear(),calM:new Date().getMonth(),calSel:todayKey(),taskView:"list",payView:"list",monRange:"6",monSel:null,ptsRange:"7",ptsSel:null};
@@ -655,6 +656,70 @@ function sharePts(){
   shareText("Мои баллы",`Мои баллы за ${PTS_RANGE[ui.ptsRange]}: ${nf.format(ptsSum(e))}. Сделано: ${tasksW(e.length)}. Лучший результат: ${best.name}, ${ptsW(best.p)}.${st>1?` Дней подряд с делами: ${st}.`:""}`);
 }
 
+/* ---------- piggy bank ----------
+   state.bank — движения копилки: {id, d день, p списанные баллы, m деньги}.
+   Перевод: p>0, m>0. Деньги взяты из копилки: p=0, m<0. state.rate — сколько денег стоит один балл. */
+const round2=v=>Math.round(v*100)/100;
+const ptsLeft=()=>ptsSum(state.plog)-ptsSum(state.bank);
+const bankSum=()=>round2(state.bank.reduce((s,b)=>s+b.m,0));
+function vBank(){
+  const left=ptsLeft(),sum=bankSum(),rows=state.bank.slice().reverse();
+  return `
+  <section class="hero" style="margin-top:10px" aria-label="Копилка">
+    <div><div class="lbl">В копилке</div><div class="big num">${money(sum)}</div></div>
+    <div class="row"><span>${left>0?`Можно добавить ещё ${money(left*state.rate)}`:"Баллов для перевода пока нет"}</span><span>1 балл = ${money(state.rate)}</span></div>
+  </section>
+  <div class="kpis">
+    <div class="tile"><span class="lbl">Доступно</span><span class="v">${nf.format(left)}</span></div>
+    <div class="tile"><span class="lbl">Списано</span><span class="v">${nf.format(ptsSum(state.bank))}</span></div>
+    <div class="tile"><span class="lbl">Заработано</span><span class="v">${nf.format(ptsSum(state.plog))}</span></div>
+  </div>
+  ${left<0?`<div class="banner">Списано больше, чем заработано: у выполненных дел потом сняли баллы. Новые баллы сначала закроют эту разницу.</div>`:""}
+  <div class="actions" style="margin-top:12px"><button class="btn pri grow" style="min-height:46px" data-act="bank-in" ${left>0?"":"disabled"}>Перевести баллы в деньги</button>${sum>0?`<button class="btn ghost" data-act="bank-out">Взять деньги</button>`:""}</div>
+  <h2 class="sec">История</h2>
+  ${rows.length?`<div class="list">${rows.slice(0,ui.bankAll?rows.length:20).map(b=>`<div class="item tap" data-act="bank-edit" data-id="${b.id}"><div class="main"><div class="t">${b.m>0?"В копилку":"Взято из копилки"}</div><div class="m"><span>${fmtDate(b.d)} ${b.d.slice(0,4)}</span>${b.p?`<span>списано ${ptsW(b.p)}</span>`:""}</div></div><div class="amt" style="color:${b.m>0?"var(--accent)":"var(--owe)"}">${b.m>0?"+":"−"}${money(Math.abs(b.m))}</div></div>`).join("")}</div>${rows.length>20&&!ui.bankAll?`<button class="btn ghost" style="margin-top:10px" data-act="bank-all">Показать все: ${rows.length}</button>`:""}`
+  :`<div class="empty"><b>Переводов пока не было.</b>Выполняй дела, переводи баллы в деньги и откладывай эту сумму в свою копилку.</div>`}`;
+}
+function addBank(e,msg){
+  state.bank.push(e);commit();haptic(15);
+  toast(msg,{undo:()=>{state.bank=state.bank.filter(b=>b.id!==e.id);commit();toast("Отменено")}});
+}
+function sheetBankIn(){
+  const left=ptsLeft();if(left<=0)return;
+  openSheet("Перевести баллы в деньги",`
+    <div class="two">${fld("Списать баллов",`<input name="p" id="f-bp" inputmode="numeric" value="${left}">`)}${fld(`Один балл стоит, ${esc(state.currency)}`,`<input name="r" id="f-br" inputmode="decimal" value="${String(state.rate).replace(".",",")}">`)}</div>
+    <div class="total-line"><span>В копилку</span><span class="num" id="bk-sum"></span></div>
+    <p class="note" id="bk-note"></p>
+    <div class="actions"><span class="grow"></span><button class="btn pri">Перевести</button></div>`,
+  fd=>{
+    const p=Math.floor(num(fd.get("p"))),rate=num(fd.get("r")),max=ptsLeft(),m=round2(p*rate);
+    if(p<1){toast("Укажи, сколько баллов списать");return false}
+    if(p>max){toast(`Доступно только ${ptsW(max)}`);return false}
+    if(rate<=0){toast("Укажи, сколько стоит один балл");return false}
+    state.rate=rate;addBank({id:uid(),d:todayKey(),p,m},`Отложи в копилку ${money(m)}`);
+  },f=>{
+    const upd=()=>{const p=Math.floor(num($("#f-bp").value)),rate=num($("#f-br").value),rest=left-p;
+      $("#bk-sum").textContent=money(Math.max(0,p*rate));
+      $("#bk-note").textContent=rest<0?`Доступно только ${ptsW(left)}.`:`Останется ${ptsW(rest)}. Курс запомнится для следующего раза.`};
+    f.addEventListener("input",upd);upd();
+  });
+}
+function sheetBankOut(){
+  const sum=bankSum();
+  openSheet("Взять деньги из копилки",`<p class="note">Сейчас в копилке ${money(sum)}. Баллы при этом не вернутся.</p>
+    ${fld("Сумма",`<input name="m" id="f-bm" inputmode="decimal" placeholder="0">`)}
+    <div class="actions"><span class="grow"></span><button class="btn pri">Записать</button></div>`,
+  fd=>{const m=num(fd.get("m"));if(m<=0){toast("Введи сумму");return false}
+    if(m>sum){toast(`В копилке только ${money(sum)}`);return false}
+    addBank({id:uid(),d:todayKey(),p:0,m:-m},`Взято ${money(m)}`);});
+}
+function sheetBankEntry(b){
+  openSheet(b.m>0?"Перевод в копилку":"Взято из копилки",`
+    <p class="note">${fmtDate(b.d)} ${b.d.slice(0,4)}: ${money(Math.abs(b.m))}${b.p?`, списано ${ptsW(b.p)}`:""}.</p>
+    <p class="note">${b.p?"Если отменить перевод, баллы снова станут доступны, а сумма уйдёт из копилки.":"Если удалить запись, сумма вернётся в копилку."}</p>
+    <div class="actions"><button type="button" class="btn danger" data-act="bank-del" data-id="${b.id}">${b.p?"Отменить перевод":"Удалить запись"}</button><span class="grow"></span><button class="btn pri">Закрыть</button></div>`,()=>{});
+}
+
 /* ---------- money statistics ---------- */
 const CATS=[["sub","Подписки"],["bill","Регулярные платежи"],["loan","Оплата частями"],["debt","Возврат долгов"]];
 /* everything paid between two dates; payments count by due date, debts by the day money was given back */
@@ -883,7 +948,8 @@ function vTasks(){
   const done=state.tasks.filter(x=>x.done).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0)).slice(0,15);
   const groups={};for(const x of open)(groups[x.date]=groups[x.date]||[]).push(x);
   const moved=open.filter(x=>x.moved).length;
-  const seg=`<div class="seg"><button class="${ui.taskView==="list"?"on":""}" data-act="taskv" data-f="list">Дела</button><button class="${ui.taskView==="stats"?"on":""}" data-act="taskv" data-f="stats">Баллы</button></div>`;
+  const seg=`<div class="seg"><button class="${ui.taskView==="list"?"on":""}" data-act="taskv" data-f="list">Дела</button><button class="${ui.taskView==="stats"?"on":""}" data-act="taskv" data-f="stats">Баллы</button><button class="${ui.taskView==="bank"?"on":""}" data-act="taskv" data-f="bank">Копилка</button></div>`;
+  if(ui.taskView==="bank")return seg+vBank();
   if(ui.taskView==="stats")return seg+vPoints();
   return `${seg}
   ${moved?`<div class="banner"><b>${moved} ${plural(moved,"дело","дела","дел")}</b> ${plural(moved,"перенесено","перенесены","перенесено")} с прошлых дней. Закрой или запланируй заново.</div>`:""}
@@ -1243,6 +1309,13 @@ document.addEventListener("click",e=>{
       state.plog=state.plog.filter(e=>e.id!==id);
       removeWithUndo("tasks",id,p?`Дело удалено, снято ${ptsW(p)}`:x&&x.rep&&!x.done?"Дело удалено, повтор остановлен":"Дело удалено");break}
     case "taskv":ui.taskView=el.dataset.f;render();break;
+    case "bank-in":sheetBankIn();break;
+    case "bank-out":sheetBankOut();break;
+    case "bank-all":ui.bankAll=true;render();break;
+    case "bank-edit":{const b=state.bank.find(x=>x.id===id);if(b)sheetBankEntry(b);break}
+    case "bank-del":{const b=state.bank.find(x=>x.id===id);if(!b)break;
+      if(b.m>0&&bankSum()-b.m<0){toast("Эти деньги уже взяты из копилки");break}
+      removeWithUndo("bank",id,b.p?`Перевод отменён, вернулось ${ptsW(b.p)}`:"Запись удалена");break}
     case "payv":ui.payView=el.dataset.f;render();break;
     case "monr":ui.monRange=el.dataset.f;render();break;
     case "mon-col":ui.monSel=el.dataset.k;render();break;
