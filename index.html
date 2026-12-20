@@ -21,6 +21,8 @@
   /* text on fest-soft: darker than --fest so small labels keep 4.5:1 contrast in light theme */
   --fest-ink:color-mix(in srgb,var(--fest) 75%,#000);
   --task:#4652A8; --task-soft:#E2E5F8;
+  /* chart: subscriptions / bills / instalments / debts */
+  --c-sub:#257de0; --c-bill:#f47230; --c-loan:#00b894; --c-debt:#f2a600;
   --shadow:0 1px 2px rgba(19,32,42,.06),0 8px 24px rgba(19,32,42,.06);
   --f-display:"Unbounded","Manrope",system-ui,sans-serif;
   --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -37,12 +39,12 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:color-mix(in srgb,var(--a-d) 5%,#0E1418); --surface:#162027; --surface-2:#1C2830; --ink:#E5ECEE; --muted:#93A4AC; --line:#2A3943;
   --accent:var(--a-d); --accent-ink:var(--ai-d); --accent-soft:var(--as-d);
-  --owe:#F07A6E; --owe-soft:#3B1E1B; --fest:var(--f-d); --fest-soft:var(--fs-d); --fest-ink:var(--f-d); --task:#A1A9F2; --task-soft:#252A4D;
+  --owe:#F07A6E; --owe-soft:#3B1E1B; --fest:var(--f-d); --fest-soft:var(--fs-d); --fest-ink:var(--f-d); --task:#A1A9F2; --task-soft:#252A4D; --c-sub:#338ced; --c-bill:#e76624; --c-loan:#00a888; --c-debt:#d28e05;
   --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark;}}
 :root[data-theme="dark"]{
   --bg:color-mix(in srgb,var(--a-d) 5%,#0E1418); --surface:#162027; --surface-2:#1C2830; --ink:#E5ECEE; --muted:#93A4AC; --line:#2A3943;
   --accent:var(--a-d); --accent-ink:var(--ai-d); --accent-soft:var(--as-d);
-  --owe:#F07A6E; --owe-soft:#3B1E1B; --fest:var(--f-d); --fest-soft:var(--fs-d); --fest-ink:var(--f-d); --task:#A1A9F2; --task-soft:#252A4D;
+  --owe:#F07A6E; --owe-soft:#3B1E1B; --fest:var(--f-d); --fest-soft:var(--fs-d); --fest-ink:var(--f-d); --task:#A1A9F2; --task-soft:#252A4D; --c-sub:#338ced; --c-bill:#e76624; --c-loan:#00a888; --c-debt:#d28e05;
   --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark;}
 
 *{box-sizing:border-box}
@@ -208,6 +210,39 @@ h2.sec .more{margin-left:auto;font-family:var(--f-body);font-size:13px;font-weig
 .sw.on{border-color:var(--accent);color:var(--accent)}
 .codebox{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .codebox code{flex:1;min-width:0;font-family:var(--f-mono);font-size:14px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px;overflow-wrap:anywhere;user-select:all}
+/* Points: picker in the task sheet, chart and table on the stats screen */
+.ptsq{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.ptsq button{border:1px solid var(--line);background:none;border-radius:12px;min-height:44px;padding:0;font-family:var(--f-mono);font-weight:600;font-size:15px}
+.ptsq button.on{background:var(--fest-soft);border-color:var(--fest);color:var(--fest-ink)}
+.ptsin{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.ptsin input{width:96px!important;font-family:var(--f-mono)}
+button.chip{border:0;font-family:var(--f-body);cursor:pointer}
+.card{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:14px;margin-top:10px}
+.pread{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:600;margin-bottom:8px}
+.pread .num{white-space:nowrap}
+.pch{display:flex;height:150px;border-bottom:1px solid var(--line)}
+.pch button{flex:1;min-width:0;border:0;background:none;padding:0 1px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;border-radius:6px 6px 0 0}
+.pch button.on{background:var(--surface-2)}
+.pch small{font-family:var(--f-mono);font-size:12px;color:var(--muted);line-height:20px}
+.pch i{display:block;width:100%;max-width:24px;background:var(--accent);border-radius:4px 4px 0 0}
+.stk{width:100%;max-width:24px;display:flex;flex-direction:column;gap:2px}
+.pch .stk i{border-radius:0;max-width:none} .pch .stk i:first-child{border-radius:4px 4px 0 0}
+.share{display:flex;gap:2px;height:14px;margin-bottom:12px}
+.share i{display:block;min-width:3px} .share i:first-child{border-radius:4px 0 0 4px} .share i:last-child{border-radius:0 4px 4px 0} .share i:only-child{border-radius:4px}
+.key{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+.ptab tfoot td{font-weight:700}
+.wds{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.wds label{display:block;position:relative}
+.wds input{position:absolute;opacity:0;pointer-events:none}
+.wds span{display:grid;place-items:center;min-height:44px;border:1px solid var(--line);border-radius:10px;font-size:13px;font-weight:700}
+.wds input:checked+span{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.wds input:focus-visible+span{outline:2px solid var(--accent)}
+.pax{display:flex;font-size:12px;color:var(--muted);padding-top:4px}
+.pax span{flex:1 1 0;width:0;display:flex;justify-content:center;white-space:nowrap}
+.ptab{width:100%;border-collapse:collapse;font-size:14px}
+.ptab th{font-size:12px;color:var(--muted);font-weight:600;text-align:left;padding:0 0 6px}
+.ptab td{border-top:1px solid var(--line);padding:9px 0;overflow-wrap:anywhere}
+.ptab th+th,.ptab td+td{text-align:right;padding-left:14px;white-space:nowrap}
 textarea.io{width:100%;min-height:120px;font-family:var(--f-mono);font-size:12px}
 </style>
 </head><body>
@@ -271,10 +306,10 @@ function dlist(id,vals){const u=[...new Set(vals.map(v=>String(v??"").trim()).fi
 
 /* ---------- state ---------- */
 const LS="svoy-schet-v1";
-const blank=()=>({v:1,currency:"₴",payments:[],debts:[],tasks:[],events:[],hb:{},hiddenHol:[],updatedAt:0});
+const blank=()=>({v:1,currency:"₴",payments:[],debts:[],tasks:[],events:[],hb:{},hiddenHol:[],plog:[],updatedAt:0});
 let state=blank();
-try{const raw=localStorage.getItem(LS);if(raw)state=Object.assign(blank(),JSON.parse(raw))}catch(e){}
-let ui={tab:"home",payFilter:"all",debtFilter:"out",calY:new Date().getFullYear(),calM:new Date().getMonth(),calSel:todayKey()};
+try{const raw=localStorage.getItem(LS);if(raw){state=Object.assign(blank(),JSON.parse(raw));syncPts()}}catch(e){}
+let ui={tab:"home",payFilter:"all",debtFilter:"out",calY:new Date().getFullYear(),calM:new Date().getMonth(),calSel:todayKey(),taskView:"list",payView:"list",monRange:"6",monSel:null,ptsRange:"7",ptsSel:null};
 try{const t=sessionStorage.getItem(LS+"-tab");if(t)ui.tab=t}catch(e){}
 
 /* ============================================================
@@ -292,10 +327,12 @@ const CLOUD={
     appId:"1:659249203450:web:ccd468d9986ef89554e143"
   },
   collection:"svoy_schet",
-  space:"ss-kbq6pm8rxbaw6vbar6inrnio"
+  space:"ss-kbq6pm8rxbaw6vbar6inrnio",
+  /* личное хранилище после входа через Google: документ <collection>/<uid>, доступен только владельцу */
+  privateCollection:"svoy_schet_users"
 };
 
-let FS=null,docRef=null,pushTimer=null,lastOk=0,lastErr="",cloudOn=false,cloudWhy="",lastSentJson="";
+let FS=null,docRef=null,pushTimer=null,lastOk=0,lastErr="",cloudOn=false,cloudWhy="",lastSentJson="",cloudAt=-1; /* cloudAt: updatedAt of the last known cloud version, -1 = not read yet */
 function setSync(kind,text){const el=$("#sync");el.className="sync "+kind;el.querySelector("span").textContent=text;if(kind==="ok"){lastOk=Date.now();lastErr=""}else if(kind==="err")lastErr=text;const st=$("#cloud-status");if(st)st.innerHTML=cloudStatusHtml()}
 function cloudStatusHtml(){
   const t=lastOk?new Date(lastOk).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}):"";
@@ -304,10 +341,13 @@ function cloudStatusHtml(){
   return lastOk?`<span class="chip green">Облако подключено</span> Синхронизировано в ${t}.`:`<span class="chip gold">Подключаюсь…</span>`;
 }
 function cacheLocal(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
-function commit(){state.updatedAt=Date.now();cacheLocal();if(cloudOn){setSync("busy",navigator.onLine===false?"Сохраню, когда появится сеть":"Сохраняю…");clearTimeout(pushTimer);pushTimer=setTimeout(push,700)}render()}
+function commit(){syncRep();syncPts();state.updatedAt=Date.now();cacheLocal();if(cloudOn){setSync("busy",navigator.onLine===false?"Сохраню, когда появится сеть":"Сохраняю…");clearTimeout(pushTimer);pushTimer=setTimeout(push,700)}render()}
+/* automatic changes (moving unfinished tasks to today): save here and redraw, but keep updatedAt,
+   otherwise a stale copy would look newer than the cloud and overwrite edits from another device */
+function settle(){syncRep();syncPts();cacheLocal();render()}
 function errText(e){
   const c=e&&e.code||"";
-  if(c.includes("permission-denied")){cloudWhy="Firebase не пускает к данным. Проверь правила в Firestore → Rules.";return"Нет доступа"}
+  if(c.includes("permission-denied")){cloudWhy="Firebase не пускает к данным. Войди через Google или проверь правила в Firestore → Rules.";return"Нет доступа"}
   if(c.includes("unavailable")){cloudWhy="Нет связи с Firebase. Изменения сохранятся, когда появится интернет.";return"Нет связи"}
   cloudWhy="Ошибка Firebase: "+(c||"неизвестная");return"Ошибка облака";
 }
@@ -315,9 +355,12 @@ async function push(){
   pushTimer=null;if(!docRef)return;
   const json=JSON.stringify(state);
   if(json===lastSentJson){setSync("ok","В облаке");return}
-  try{await FS.setDoc(docRef,{state:json,updatedAt:state.updatedAt||Date.now(),v:1});lastSentJson=json;cloudWhy="";setSync("ok","В облаке")}
+  try{await FS.setDoc(docRef,{state:json,updatedAt:state.updatedAt||Date.now(),v:1});lastSentJson=json;cloudAt=Math.max(cloudAt,JSON.parse(json).updatedAt||0);cloudWhy="";setSync("ok","В облаке")}
   catch(e){setSync("err",errText(e))}
 }
+/* LS-private marks a device that moved to the personal storage: it must never fall back to the shared one */
+const isPrivate=()=>{try{return localStorage.getItem(LS+"-private")==="1"}catch(e){return false}};
+let AUTH=null,auth=null,db=null,unsub=null,account="";
 async function startCloud(){
   const c=CLOUD.firebase;
   if(!c.apiKey||!c.projectId){cloudWhy="В начале файла не указаны ключи Firebase. Данные хранятся только в этом браузере.";setSync("","Локально");return}
@@ -325,27 +368,50 @@ async function startCloud(){
   try{
     const SDK="https://www.gstatic.com/firebasejs/10.12.2/";
     const [A,AU,F]=await Promise.all([import(SDK+"firebase-app.js"),import(SDK+"firebase-auth.js"),import(SDK+"firebase-firestore.js")]);
-    FS=F;
+    FS=F;AUTH=AU;
     const app=A.getApps().find(x=>x.name==="svoy-schet")||A.initializeApp(c,"svoy-schet");
-    await AU.signInAnonymously(AU.getAuth(app));
-    let db;try{db=F.initializeFirestore(app,{localCache:F.persistentLocalCache()})}catch(e){db=F.getFirestore(app)}
-    docRef=F.doc(db,CLOUD.collection,CLOUD.space);cloudOn=true;
-    F.onSnapshot(docRef,snap=>{
-      if(snap.metadata.hasPendingWrites)return;
-      if(!snap.exists()){if(state.updatedAt)push();else setSync("ok","В облаке");return}
-      const d=snap.data();let remote;try{remote=JSON.parse(d.state)}catch(e){return}
-      const ru=remote.updatedAt||0,lu=state.updatedAt||0;
-      if(ru>lu){state=Object.assign(blank(),remote);lastSentJson=d.state;cacheLocal();applyLook();if(rollover())commit();else{render();setSync("ok","В облаке")}}
-      else if(ru<lu){if(!pushTimer)push()}
-      else{lastSentJson=d.state;setSync("ok","В облаке")}
-    },e=>setSync("err",errText(e)));
+    auth=AU.getAuth(app);await auth.authStateReady();
+    try{db=F.initializeFirestore(app,{localCache:F.persistentLocalCache()})}catch(e){db=F.getFirestore(app)}
+    const u=auth.currentUser;
+    if(u&&!u.isAnonymous){openPrivate(u);return}
+    if(isPrivate()){cloudWhy="Войди через Google, чтобы продолжить синхронизацию. Пока всё сохраняется на этом устройстве.";setSync("err","Нужен вход");return}
+    await AU.signInAnonymously(auth);
+    listen(F.doc(db,CLOUD.collection,CLOUD.space));
   }catch(e){
     cloudOn=false;const code=e&&e.code||"";
-    cloudWhy=code.includes("operation-not-allowed")||code.includes("admin-restricted")?"В Firebase выключен анонимный вход. Включи его: Authentication → Sign-in method → Anonymous.":"Не удалось подключиться к Firebase. Проверь интернет и обнови страницу.";
+    cloudWhy=code.includes("operation-not-allowed")||code.includes("admin-restricted")?"Общее хранилище отключено. Войди через Google.":"Не удалось подключиться к Firebase. Проверь интернет и обнови страницу.";
     setSync("err","Нет облака");
   }
 }
-window.addEventListener("online",()=>{if(cloudOn&&JSON.stringify(state)!==lastSentJson)push()});
+function openPrivate(u){
+  try{localStorage.setItem(LS+"-private","1")}catch(e){}
+  account=u.email||"Google";listen(FS.doc(db,CLOUD.privateCollection,u.uid));
+}
+function listen(ref){
+  if(unsub)unsub();clearTimeout(pushTimer);pushTimer=null;
+  docRef=ref;cloudOn=true;cloudAt=-1;lastSentJson="";lastOk=0;
+  unsub=FS.onSnapshot(ref,snap=>{
+    if(snap.metadata.hasPendingWrites)return;
+    if(!snap.exists()){if(state.updatedAt)push();else setSync("ok","В облаке");return}
+    const d=snap.data();let remote;try{remote=JSON.parse(d.state)}catch(e){return}
+    const ru=remote.updatedAt||0,lu=state.updatedAt||0;cloudAt=ru;
+    if(ru>lu){state=Object.assign(blank(),remote);lastSentJson=d.state;applyLook();rollover();settle();setSync("ok","В облаке")}
+    else if(ru<lu){if(!pushTimer)push()}
+    else{lastSentJson=d.state;setSync("ok","В облаке")}
+  },e=>setSync("err",errText(e)));
+}
+async function googleIn(){
+  if(!auth){toast("Нет связи с Firebase, попробуй позже");return}
+  try{
+    const r=await AUTH.signInWithPopup(auth,new AUTH.GoogleAuthProvider());
+    setSync("busy","Подключаюсь…");openPrivate(r.user);closeSheet();toast("Вход выполнен");
+  }catch(e){
+    const c=e&&e.code||"";if(c.includes("popup-closed")||c.includes("cancelled-popup"))return;
+    const m=c.includes("operation-not-allowed")?"Вход через Google не включён в Firebase":c.includes("unauthorized-domain")?"Адрес сайта не добавлен в Firebase":c.includes("popup-blocked")?"Браузер заблокировал окно входа":"Не получилось войти";
+    toast(m);
+  }
+}
+window.addEventListener("online",()=>{if(cloudOn&&cloudAt>=0&&(state.updatedAt||0)>cloudAt)push()});
 
 /* ---------- install as app ---------- */
 let installEvt=null;
@@ -426,7 +492,8 @@ function monthStats(y,m){
 }
 function togglePaid(id,k){
   const p=state.payments.find(x=>x.id===id);if(!p)return;p.paid=p.paid||[];
-  const i=p.paid.indexOf(k);if(i>=0)p.paid.splice(i,1);else p.paid.push(k);
+  p.sums=p.sums||{};  /* sum at the moment of payment, so a later price change does not rewrite history */
+  const i=p.paid.indexOf(k);if(i>=0){p.paid.splice(i,1);delete p.sums[k]}else{p.paid.push(k);p.sums[k]=p.amount}
   commit();toast(i>=0?"Отметка снята":"Оплата отмечена");
 }
 function upcomingPayments(days){
@@ -467,10 +534,172 @@ function upcomingOccasions(n){
 }
 
 /* ---------- tasks ---------- */
+/* x.rep — повтор: {t:"day"} | {t:"week",wd:[0..6, 0 = вс]} | {t:"month",dom:число}.
+   Открыто всегда одно дело серии; после выполнения создаётся следующее, его id хранится в x.next. */
+const REP={day:"Каждый день",week:"По дням недели",month:"Раз в месяц"};
+function isRepDay(rep,k){
+  const d=parse(k);
+  if(rep.t==="day")return true;
+  if(rep.t==="week")return (rep.wd||[]).includes(d.getDay());
+  return d.getDate()===Math.min(rep.dom||1,dim(d.getFullYear(),d.getMonth()));
+}
+function nextRep(rep,after){for(let i=1;i<=62;i++){const k=addDays(after,i);if(isRepDay(rep,k))return k}return addDays(after,1)}
+function repText(rep){
+  if(rep.t==="day")return"каждый день";
+  if(rep.t==="month")return`${rep.dom}-го числа`;
+  const wd=[1,2,3,4,5,6,0].filter(d=>rep.wd.includes(d));
+  return wd.length===7?"каждый день":wd.join()==="1,2,3,4,5"?"по будням":wd.join()==="6,0"?"по выходным":wd.map(d=>WD[d]).join(", ");
+}
+/* done repeating task → create the next one; reopened → take the untouched next one back.
+   The id depends on series and date, so two devices cannot create duplicates */
+function syncRep(){
+  for(const x of state.tasks.slice()){
+    if(!x.rep)continue;
+    if(x.done&&!x.next){
+      const t=todayKey(),date=nextRep(x.rep,x.date>t?x.date:t),root=x.id.split("~")[0],id=root+"~"+date;
+      if(!state.tasks.some(y=>y.id===id))state.tasks.push({id,title:x.title,date,time:x.time||"",pts:x.pts||0,rep:clone(x.rep),done:false,moved:0});
+      x.next=id;
+    }else if(!x.done&&x.next){
+      state.tasks=state.tasks.filter(y=>y.id!==x.next||y.done);delete x.next;
+    }
+  }
+}
+/* future days of open repeating tasks, for the calendar */
+function repDays(from,to){
+  const out=[];
+  for(const x of state.tasks){if(!x.rep||x.done)continue;
+    for(let k=nextRep(x.rep,x.date);k<=to;k=nextRep(x.rep,k))if(k>=from)out.push({x,k})}
+  return out;
+}
 function rollover(){
   const t=todayKey();let ch=false;
-  for(const x of state.tasks){if(!x.done&&x.date<t){x.from=x.from||x.date;x.moved=(x.moved||0)+1;x.date=t;ch=true}}
+  for(const x of state.tasks){if(!x.done&&x.rep&&x.date<t&&isRepDay(x.rep,t)){x.date=t;x.moved=0;x.from=null;ch=true}
+    else if(!x.done&&x.date<t){x.from=x.from||x.date;x.moved=(x.moved||0)+1;x.date=t;ch=true}}
   return ch;
+}
+
+/* ---------- points ----------
+   state.plog — журнал начислений: {id дела, t название, p баллы, d день выполнения}.
+   Живёт отдельно от дел, поэтому «Очистить» в «Сделано» статистику не стирает. */
+const PTS=[0,1,3,5,10,20],PTS_DEF=5;
+const ptsW=n=>`${nf.format(n)} ${plural(n,"балл","балла","баллов")}`;
+const tasksW=n=>`${n} ${plural(n,"дело","дела","дел")}`;
+const toPts=v=>Math.min(1000,Math.max(0,parseInt(v)||0));
+/* bring the log in line with tasks: done → has an entry, reopened → entry removed, gone → entry kept */
+function syncPts(){
+  const m=new Map((Array.isArray(state.plog)?state.plog:[]).map(e=>[e.id,e]));
+  for(const x of state.tasks){
+    if(x.done)m.set(x.id,{id:x.id,t:x.title,p:x.pts||0,d:x.doneAt?key(new Date(x.doneAt)):x.date});
+    else m.delete(x.id);
+  }
+  state.plog=[...m.values()];
+}
+const ptsSum=a=>a.reduce((s,e)=>s+e.p,0);
+const ptsIn=(from,to)=>state.plog.filter(e=>e.d>=from&&e.d<=to);
+const weekStart=k=>addDays(k,-((parse(k).getDay()+6)%7));
+function ptsStreak(){
+  const days=new Set(state.plog.map(e=>e.d));let k=todayKey(),n=0;
+  if(!days.has(k))k=addDays(k,-1);
+  while(days.has(k)){n++;k=addDays(k,-1)}
+  return n;
+}
+/* columns of the chart: days or months */
+function ptsCols(){
+  const t=todayKey(),n=+ui.ptsRange,out=[];
+  if(n===12){const d=parse(t);for(let i=11;i>=0;i--){const a=new Date(d.getFullYear(),d.getMonth()-i,1),y=a.getFullYear(),m=a.getMonth();
+    out.push({from:key(a),to:key(new Date(y,m,dim(y,m))),name:`${MONTHS[m]} ${y}`,ax:i%2?"":MSHORT[m]})}}
+  else for(let i=n-1;i>=0;i--){const k=addDays(t,-i);out.push({from:k,to:k,name:i?fmtDateW(k):"сегодня, "+fmtDate(k),ax:n===7?WD[parse(k).getDay()]:i%7===0?`${parse(k).getDate()}.${pad(parse(k).getMonth()+1)}`:""})}
+  for(const c of out){c.e=ptsIn(c.from,c.to);c.p=ptsSum(c.e)}
+  return out;
+}
+const PTS_RANGE={"7":"7 дней","30":"30 дней","12":"12 месяцев"};
+/* «сегодня 5 из 15»: earned today out of everything still possible today */
+function ptsTodayChip(){
+  const t=todayKey(),got=ptsSum(ptsIn(t,t)),all=got+state.tasks.filter(x=>!x.done&&x.date<=t).reduce((s,x)=>s+(x.pts||0),0);
+  return all?`<button class="chip gold" data-act="pts-stats" aria-label="Статистика баллов">${nf.format(got)} из ${ptsW(all)}</button>`:"";
+}
+function vPoints(){
+  const t=todayKey(),ws=weekStart(t),wk=ptsSum(ptsIn(ws,t)),prev=ptsSum(ptsIn(addDays(ws,-7),addDays(ws,-1)));
+  const cols=ptsCols(),max=Math.max(1,...cols.map(c=>c.p)),few=cols.length<=12;
+  const sel=cols.find(c=>c.from===ui.ptsSel)||cols[cols.length-1];
+  const ents=cols.flatMap(c=>c.e),sum=ptsSum(ents),best=cols.reduce((a,c)=>c.p>a.p?c:a,cols[0]);
+  const g={};for(const e of ents){const k=norm(e.t);const o=g[k]=g[k]||{t:e.t,n:0,p:0};o.n++;o.p+=e.p}
+  const top=Object.values(g).filter(o=>o.p).sort((a,b)=>b.p-a.p||b.n-a.n).slice(0,10);
+  const hint=!prev?`Сегодня ${ptsW(ptsSum(ptsIn(t,t)))}`:wk<prev?`До её результата ещё ${nf.format(prev-wk)}`:wk===prev?"Наравне с прошлой":`На ${nf.format(wk-prev)} больше прошлой`;
+  return `
+  <section class="hero" style="margin-top:10px" aria-label="Баллы за неделю">
+    <div><div class="lbl">За эту неделю</div><div class="big num">${ptsW(wk)}</div></div>
+    ${prev?`<div class="bar"><b style="width:${Math.min(100,wk/prev*100)}%"></b></div>`:""}
+    <div class="row">${prev?`<span>Прошлая неделя: ${nf.format(prev)}</span>`:""}<span>${hint}</span></div>
+  </section>
+  <div class="kpis">
+    <div class="tile"><span class="lbl">Всего баллов</span><span class="v">${nf.format(ptsSum(state.plog))}</span></div>
+    <div class="tile"><span class="lbl">Сделано дел</span><span class="v">${nf.format(state.plog.length)}</span></div>
+    <div class="tile"><span class="lbl">Дней подряд</span><span class="v">${ptsStreak()}</span></div>
+  </div>
+  ${!state.plog.length?`<div class="empty" style="margin-top:10px"><b>Статистика появится после первого дела.</b>Назначь делу баллы и отметь его выполненным.</div>`:`
+  <h2 class="sec">Динамика${sum?`<button class="more" data-act="pts-share">Поделиться</button>`:""}</h2>
+  <div class="seg" style="margin-top:0">${["7","30","12"].map(k=>[k,PTS_RANGE[k]]).map(([k,l])=>`<button class="${ui.ptsRange===k?"on":""}" data-act="ptsr" data-f="${k}">${l}</button>`).join("")}</div>
+  <div class="card">
+    <div class="pread"><span>${sel.name}</span><span class="num">${ptsW(sel.p)}</span></div>
+    <div class="pch">${cols.map(c=>`<button class="${c===sel?"on":""}" data-act="pts-col" data-k="${c.from}" title="${c.name}: ${ptsW(c.p)}" aria-label="${c.name}: ${ptsW(c.p)}, ${tasksW(c.e.length)}" aria-pressed="${c===sel}">${few&&c.p?`<small>${nf.format(c.p)}</small>`:""}<i style="height:${c.p?Math.max(3,Math.round(c.p/max*122)):0}px"></i></button>`).join("")}</div>
+    <div class="pax" aria-hidden="true">${cols.map(c=>`<span>${c.ax}</span>`).join("")}</div>
+    <p class="note" style="margin-top:10px">${sum?`Всего ${ptsW(sum)}, в среднем ${nf.format(Math.round(sum/cols.length*10)/10)} в ${ui.ptsRange==="12"?"месяц":"день"}. Лучший результат: ${best.name}, ${nf.format(best.p)}.`:"За этот период баллов нет."}</p>
+  </div>
+  <h2 class="sec">За что начислено: ${sel.name}</h2>
+  ${sel.e.length?`<div class="list">${sel.e.slice().sort((a,b)=>b.p-a.p).slice(0,10).map(e=>`<div class="item"><div class="main"><div class="t">${esc(e.t)}</div>${sel.from!==sel.to?`<div class="m">${fmtDate(e.d)}</div>`:""}</div><div class="amt">${e.p?"+"+nf.format(e.p):"0"}</div></div>`).join("")}${sel.e.length>10?`<div class="item"><span class="note">И ещё ${tasksW(sel.e.length-10)}</span></div>`:""}</div>`:`<div class="empty">Выполненных дел нет. Нажми на другой столбик графика.</div>`}
+  ${top.length?`<h2 class="sec">Самые ценные дела за ${PTS_RANGE[ui.ptsRange]}</h2><div class="card" style="margin-top:0"><table class="ptab"><thead><tr><th>Дело</th><th>Раз</th><th>Баллы</th></tr></thead><tbody>${top.map(o=>`<tr><td>${esc(o.t)}</td><td class="num">${o.n}</td><td class="num">${nf.format(o.p)}</td></tr>`).join("")}</tbody></table></div>`:""}`}`;
+}
+function sharePts(){
+  const cols=ptsCols(),e=cols.flatMap(c=>c.e),best=cols.reduce((a,c)=>c.p>a.p?c:a,cols[0]),st=ptsStreak();
+  shareText("Мои баллы",`Мои баллы за ${PTS_RANGE[ui.ptsRange]}: ${nf.format(ptsSum(e))}. Сделано: ${tasksW(e.length)}. Лучший результат: ${best.name}, ${ptsW(best.p)}.${st>1?` Дней подряд с делами: ${st}.`:""}`);
+}
+
+/* ---------- money statistics ---------- */
+const CATS=[["sub","Подписки"],["bill","Регулярные платежи"],["loan","Оплата частями"],["debt","Возврат долгов"]];
+/* everything paid between two dates; payments count by due date, debts by the day money was given back */
+function spent(from,to){
+  const out=[];
+  for(const p of state.payments)for(const o of occ(p,from,to))if(isPaid(p,o))out.push({c:p.kind,t:p.name,d:o.k,a:p.sums&&p.sums[o.k]!=null?p.sums[o.k]:p.amount});
+  for(const d of state.debts)if(d.dir==="out")for(const l of d.log||[])if(l.d>=from&&l.d<=to)out.push({c:"debt",t:d.who,d:l.d,a:l.a});
+  return out;
+}
+const aSum=a=>a.reduce((s,e)=>s+e.a,0);
+const shortSum=v=>v>=1e6?nf.format(Math.round(v/1e5)/10)+"М":v>=1000?nf.format(v>=1e4?Math.round(v/1000):Math.round(v/100)/10)+"к":nf.format(Math.round(v));
+const monLbl=c=>CATS.filter(([k])=>c.by[k]).map(([k,l])=>`${l.toLowerCase()} ${money(c.by[k])}`).join(", ");
+function vMoney(){
+  const n=+ui.monRange,now=new Date(),cols=[];
+  for(let i=n-1;i>=0;i--){const a=new Date(now.getFullYear(),now.getMonth()-i,1),y=a.getFullYear(),m=a.getMonth();
+    const c={from:key(a),name:`${MONTHS[m]} ${y}`,ax:n===12&&i%2?"":MSHORT[m],e:spent(key(a),key(new Date(y,m,dim(y,m)))),by:{}};
+    for(const e of c.e)c.by[e.c]=(c.by[e.c]||0)+e.a;c.s=aSum(c.e);cols.push(c)}
+  const all=cols.flatMap(c=>c.e),sum=aSum(all),max=Math.max(1,...cols.map(c=>c.s));
+  const firstI=cols.findIndex(c=>c.s>0),past=firstI<0?[]:cols.slice(firstI,-1);
+  const sel=cols.find(c=>c.from===ui.monSel)||cols[n-1],best=cols.reduce((a,c)=>c.s>a.s?c:a,cols[0]);
+  const cats=CATS.map(([k,l])=>({k,l,s:aSum(all.filter(e=>e.c===k))})).filter(c=>c.s);
+  const yr=kind=>state.payments.filter(p=>p.kind===kind&&!finished(p)).map(p=>({t:p.name,m:monthlyEq(p)})).filter(x=>x.m).sort((a,b)=>b.m-a.m);
+  const subs=yr("sub"),bills=yr("bill"),tot=a=>a.reduce((s,x)=>s+x.m,0);
+  const yTable=(title,a)=>a.length?`<h2 class="sec">${title}</h2><div class="card" style="margin-top:0"><table class="ptab"><thead><tr><th>Название</th><th>В месяц</th><th>В год</th></tr></thead><tbody>${a.map(x=>`<tr><td>${esc(x.t)}</td><td class="num">${money(x.m)}</td><td class="num">${money(x.m*12)}</td></tr>`).join("")}</tbody><tfoot><tr><td>Всего</td><td class="num">${money(tot(a))}</td><td class="num">${money(tot(a)*12)}</td></tr></tfoot></table></div>`:"";
+  return `
+  <section class="hero" style="margin-top:10px" aria-label="Подписки за год">
+    <div><div class="lbl">Подписки за год</div><div class="big num">${money(tot(subs)*12)}</div></div>
+    <div class="row"><span>${subs.length?`${money(tot(subs))} в месяц`:"Активных подписок нет"}</span>${bills.length?`<span>Регулярные платежи за год: ${money(tot(bills)*12)}</span>`:""}</div>
+  </section>
+  <h2 class="sec">Оплачено по месяцам</h2>
+  <div class="seg" style="margin-top:0">${[["6","6 месяцев"],["12","12 месяцев"]].map(([k,l])=>`<button class="${ui.monRange===k?"on":""}" data-act="monr" data-f="${k}">${l}</button>`).join("")}</div>
+  ${!sum?`<div class="empty" style="margin-top:10px"><b>Оплат за этот период нет.</b>График появится, когда отметишь платёж оплаченным.</div>`:`
+  <div class="card">
+    <div class="pread"><span>${sel.name}</span><span class="num">${money(sel.s)}</span></div>
+    <div class="pch">${cols.map(c=>`<button class="${c===sel?"on":""}" data-act="mon-col" data-k="${c.from}" title="${c.name}: ${money(c.s)}" aria-label="${c.name}: ${money(c.s)}${c.s?", "+monLbl(c):""}" aria-pressed="${c===sel}">${n===6&&c.s?`<small>${shortSum(c.s)}</small>`:""}<span class="stk">${CATS.filter(([k])=>c.by[k]).map(([k])=>`<i style="height:${Math.max(2,Math.round(c.by[k]/max*116))}px;background:var(--c-${k})"></i>`).join("")}</span></button>`).join("")}</div>
+    <div class="pax" aria-hidden="true">${cols.map(c=>`<span>${c.ax}</span>`).join("")}</div>
+    <div class="legend">${cats.map(c=>`<span><i style="background:var(--c-${c.k})"></i>${c.l}</span>`).join("")}</div>
+    <p class="note" style="margin-top:10px">${past.length?`В среднем ${money(past.reduce((a,c)=>a+c.s,0)/past.length)} в месяц без учёта текущего. `:""}Больше всего: ${best.name}, ${money(best.s)}.</p>
+  </div>
+  <h2 class="sec">На что ушло за ${n} месяцев</h2>
+  <div class="card" style="margin-top:0"><div class="share" aria-hidden="true">${cats.map(c=>`<i style="flex:${c.s/sum};background:var(--c-${c.k})"></i>`).join("")}</div>
+    <table class="ptab"><thead><tr><th>Категория</th><th>Доля</th><th>Сумма</th></tr></thead><tbody>${cats.map(c=>`<tr><td><i class="key" style="background:var(--c-${c.k})"></i>${c.l}</td><td class="num">${nf.format(Math.round(c.s/sum*1000)/10)}%</td><td class="num">${money(c.s)}</td></tr>`).join("")}</tbody><tfoot><tr><td>Всего</td><td></td><td class="num">${money(sum)}</td></tr></tfoot></table></div>
+  <h2 class="sec">Оплаты: ${sel.name}</h2>
+  ${sel.e.length?`<div class="list">${sel.e.slice().sort((a,b)=>b.a-a.a).map(e=>`<div class="item"><div class="main"><div class="t">${esc(e.t)}</div><div class="m"><span>${fmtDate(e.d)}</span><span><i class="key" style="background:var(--c-${e.c});margin-right:5px"></i>${CATS.find(c=>c[0]===e.c)[1].toLowerCase()}</span></div></div><div class="amt">${money(e.a)}</div></div>`).join("")}</div>`:`<div class="empty">Оплат нет. Нажми на другой столбик графика.</div>`}`}
+  ${yTable("Во что обходятся подписки",subs)}${yTable("Регулярные платежи за год",bills)}`;
 }
 
 /* ---------- render ---------- */
@@ -513,7 +742,9 @@ function payRow(p,o,opts={}){
 }
 function taskRow(x){
   const chips=[];
-  if(x.moved)chips.push(`<span class="chip gold">перенесено с ${fmtDate(x.from)}${x.moved>1?` · ${x.moved}×`:""}</span>`);
+  if(x.pts)chips.push(`<span class="chip ${x.done?"green":"gold"}">+${ptsW(x.pts)}</span>`);
+  if(x.rep&&!x.done)chips.push(`<span class="chip blue">↻ ${repText(x.rep)}</span>`);
+  if(x.moved)chips.push(`<span class="chip">перенесено с ${fmtDate(x.from)}${x.moved>1?` · ${x.moved}×`:""}</span>`);
   return `<div class="item ${x.done?"done":""}"><button class="check ${x.done?"on":""}" data-act="toggle-task" data-id="${x.id}" aria-label="Выполнено">${x.done?ICON_CHECK:""}</button>
   <div class="main tap" data-act="edit-task" data-id="${x.id}"><div class="t">${esc(x.title)}</div>${chips.length||x.time?`<div class="m">${x.time?`<span>${esc(x.time)}</span>`:""}${chips.join("")}</div>`:""}</div></div>`;
 }
@@ -557,12 +788,14 @@ function vHome(){
   </div>
   <h2 class="sec">Ближайшие платежи<button class="more" data-act="goto" data-tab="pay">Все</button></h2>
   ${up.length?`<div class="list">${up.map(x=>x.html).join("")}</div>`:`<div class="empty">На ближайшие две недели оплат нет.</div>`}
-  <h2 class="sec">Дела на сегодня<button class="more" data-act="goto" data-tab="tasks">Все</button></h2>
+  <h2 class="sec">Дела на сегодня${ptsTodayChip()}<button class="more" data-act="goto" data-tab="tasks">Все</button></h2>
   ${tasks.length?`<div class="list">${tasks.map(taskRow).join("")}</div>`:`<div class="empty">На сегодня дел нет. Невыполненные дела сами переезжают на следующий день.</div>`}
   <h2 class="sec">Ближайшие праздники<button class="more" data-act="goto" data-tab="cal">Календарь</button></h2>
   <div class="list">${occs.map(occRow).join("")}</div>`;
 }
 function vPay(){
+  const tabs=`<div class="seg"><button class="${ui.payView==="list"?"on":""}" data-act="payv" data-f="list">Платежи</button><button class="${ui.payView==="stats"?"on":""}" data-act="payv" data-f="stats">Статистика</button></div>`;
+  if(ui.payView==="stats")return tabs+vMoney();
   const f=ui.payFilter;
   let list=state.payments.slice();
   if(f!=="all")list=list.filter(p=>f==="done"?finished(p):p.kind===f&&!finished(p));
@@ -572,7 +805,7 @@ function vPay(){
   const subs=state.payments.filter(p=>p.kind==="sub"&&!finished(p)).reduce((s,p)=>s+monthlyEq(p),0);
   const loans=state.payments.reduce((s,p)=>s+loanLeft(p),0);
   const seg=[["all","Активные"],["sub","Подписки"],["bill","Платежи"],["loan","Частями"],["done","Архив"]];
-  return `
+  return `${tabs}
   <div class="kpis">
     <div class="tile"><span class="lbl">В месяц</span><span class="v">${money(monthly)}</span></div>
     <div class="tile"><span class="lbl">Подписки</span><span class="v">${money(subs)}</span></div>
@@ -618,15 +851,16 @@ function vCal(){
   for(const p of state.payments)for(const o of occ(p,from,to)){if(o.k>=floorKey(p))(payMap[o.k]=payMap[o.k]||[]).push({p,o})}
   for(const x of state.tasks)if(x.date>=from&&x.date<=to)(taskMap[x.date]=taskMap[x.date]||[]).push(x);
   for(const d of state.debts)if(d.due&&d.due>=from&&d.due<=to&&debtLeft(d)>0)(payMap[d.due]=payMap[d.due]||[]).push({debt:d});
+  const repMap={};for(const o of repDays(from,to))(repMap[o.k]=repMap[o.k]||[]).push(o.x);
   let cells="";
   const total=Math.ceil((startOff+days)/7)*7;
   for(let i=0;i<total;i++){
     const k=addDays(from,i),d=parse(k),out=d.getMonth()!==m;
     const hol=(occMap[k]||[]).some(o=>o.kind==="holiday");
-    const dots=[(payMap[k]||[]).length?'<i class="d-pay"></i>':"",(taskMap[k]||[]).some(x=>!x.done)?'<i class="d-task"></i>':"",(occMap[k]||[]).length?'<i class="d-ev"></i>':""].join("");
+    const dots=[(payMap[k]||[]).length?'<i class="d-pay"></i>':"",(taskMap[k]||[]).some(x=>!x.done)||repMap[k]?'<i class="d-task"></i>':"",(occMap[k]||[]).length?'<i class="d-ev"></i>':""].join("");
     cells+=`<button class="day ${out?"out":""} ${[0,6].includes(d.getDay())?"wknd":""} ${k===t?"today":""} ${k===ui.calSel?"sel":""} ${hol?"hol":""}" data-act="cal-day" data-k="${k}" aria-label="${fmtDate(k)}">${d.getDate()}<span class="dots">${dots}</span></button>`;
   }
-  const s=ui.calSel,so=(occasions(parse(s).getFullYear()).filter(o=>o.date===s)),sp=state.payments.flatMap(p=>occ(p,s,s).filter(o=>o.k>=floorKey(p)).map(o=>({p,o}))),st=state.tasks.filter(x=>x.date===s),sd=state.debts.filter(d=>d.due===s&&debtLeft(d)>0);
+  const s=ui.calSel,so=(occasions(parse(s).getFullYear()).filter(o=>o.date===s)),sp=state.payments.flatMap(p=>occ(p,s,s).filter(o=>o.k>=floorKey(p)).map(o=>({p,o}))),st=state.tasks.filter(x=>x.date===s),sr=repMap[s]||[],sd=state.debts.filter(d=>d.due===s&&debtLeft(d)>0);
   const ups=upcomingOccasions(8);
   return `
   <div class="cal">
@@ -638,7 +872,7 @@ function vCal(){
     <div class="legend"><span><i class="d-pay"></i>оплата</span><span><i class="d-task"></i>дело</span><span><i class="d-ev"></i>праздник или событие</span></div>
   </div>
   <h2 class="sec">${s===t?"Сегодня, ":""}${fmtDateW(s)}<button class="more" data-act="add-task-on" data-k="${s}">+ дело</button></h2>
-  ${so.length||sp.length||st.length||sd.length?`<div class="list">${so.map(occRow).join("")}${sp.map(x=>payRow(x.p,x.o)).join("")}${sd.map(d=>d.dir==="out"?debtDueRow(d):`<div class="item tap" data-act="edit-debt" data-id="${d.id}"><div class="main"><div class="t">Обещали вернуть: ${esc(d.who)}</div><div class="m"><span class="chip green">мне должны</span></div></div><div class="amt" style="color:var(--accent)">${money(debtLeft(d))}</div></div>`).join("")}${st.map(taskRow).join("")}</div>`:`<div class="empty">В этот день ничего не запланировано.</div>`}
+  ${so.length||sp.length||st.length||sd.length||sr.length?`<div class="list">${so.map(occRow).join("")}${sp.map(x=>payRow(x.p,x.o)).join("")}${sd.map(d=>d.dir==="out"?debtDueRow(d):`<div class="item tap" data-act="edit-debt" data-id="${d.id}"><div class="main"><div class="t">Обещали вернуть: ${esc(d.who)}</div><div class="m"><span class="chip green">мне должны</span></div></div><div class="amt" style="color:var(--accent)">${money(debtLeft(d))}</div></div>`).join("")}${st.map(taskRow).join("")}${sr.map(x=>`<div class="item tap" data-act="edit-task" data-id="${x.id}"><div class="main"><div class="t">${esc(x.title)}</div><div class="m"><span>повторится в этот день</span><span class="chip blue">↻ ${repText(x.rep)}</span></div></div></div>`).join("")}</div>`:`<div class="empty">В этот день ничего не запланировано.</div>`}
   <h2 class="sec">Ближайшие праздники и события</h2>
   <div class="list">${ups.map(occRow).join("")}</div>
   ${state.hiddenHol.length?`<p class="note" style="margin-top:8px">Скрыто праздников: ${state.hiddenHol.length}. <button class="more" style="border:0;background:none;color:var(--accent);font-weight:700;padding:0" data-act="unhide">Вернуть все</button></p>`:""}`;
@@ -649,10 +883,12 @@ function vTasks(){
   const done=state.tasks.filter(x=>x.done).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0)).slice(0,15);
   const groups={};for(const x of open)(groups[x.date]=groups[x.date]||[]).push(x);
   const moved=open.filter(x=>x.moved).length;
-  return `
+  const seg=`<div class="seg"><button class="${ui.taskView==="list"?"on":""}" data-act="taskv" data-f="list">Дела</button><button class="${ui.taskView==="stats"?"on":""}" data-act="taskv" data-f="stats">Баллы</button></div>`;
+  if(ui.taskView==="stats")return seg+vPoints();
+  return `${seg}
   ${moved?`<div class="banner"><b>${moved} ${plural(moved,"дело","дела","дел")}</b> ${plural(moved,"перенесено","перенесены","перенесено")} с прошлых дней. Закрой или запланируй заново.</div>`:""}
-  ${Object.keys(groups).length?Object.entries(groups).map(([k,arr])=>`<h2 class="sec">${k===t?"Сегодня":k===addDays(t,1)?"Завтра":fmtDateW(k)}</h2><div class="list">${arr.map(taskRow).join("")}</div>`).join("")
-  :`<h2 class="sec">Сегодня</h2><div class="empty">Открытых дел нет. Если не успеешь сделать дело в свой день, оно само переедет на следующий.</div>`}
+  ${Object.keys(groups).length?Object.entries(groups).map(([k,arr])=>`<h2 class="sec">${k===t?"Сегодня":k===addDays(t,1)?"Завтра":fmtDateW(k)}${k===t?ptsTodayChip():""}</h2><div class="list">${arr.map(taskRow).join("")}</div>`).join("")
+  :`<h2 class="sec">Сегодня${ptsTodayChip()}</h2><div class="empty">Открытых дел нет. Если не успеешь сделать дело в свой день, оно само переедет на следующий.</div>`}
   ${done.length?`<h2 class="sec">Сделано<button class="more" data-act="clear-done">Очистить</button></h2><div class="list">${done.map(taskRow).join("")}</div>`:""}`;
 }
 
@@ -723,6 +959,11 @@ function repayDebt(id,a){
   commit();
   toast(closed?"Долг закрыт":"Записано",{undo:()=>{const x=state.debts.find(y=>y.id===id);if(!x)return;x.paid=prevPaid;x.log=(x.log||[]).slice(0,prevLen);commit();toast("Отменено")}});
 }
+async function shareText(title,text){
+  if(navigator.share){try{await navigator.share({text});return}catch(e){if(e&&e.name==="AbortError")return}}
+  try{await navigator.clipboard.writeText(text);toast("Текст скопирован");return}catch(e){}
+  openSheet(title,`<textarea class="io" readonly style="font-family:var(--f-body);font-size:15px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface-2)">${esc(text)}</textarea><p class="note">Скопируй текст и отправь вручную.</p><div class="actions"><span class="grow"></span><button class="btn pri">Готово</button></div>`,()=>{});
+}
 async function shareDebt(d){
   const left=debtLeft(d);
   const sum=d.paid?`осталось ${money(left)} из ${money(d.amount)}`:money(left);
@@ -750,6 +991,7 @@ function sheetPay(p,pre){
     const name=String(fd.get("name")).trim(),amount=num(fd.get("amount"));
     if(!name||!amount){toast("Укажи название и сумму");return false}
     const kind=fd.get("kind"),o=isNew?{id:uid(),paid:[],trackFrom:todayKey()}:state.payments.find(x=>x.id===p.id);
+    if(!isNew&&o.amount!==amount){o.sums=o.sums||{};for(const c of occ(o,"0000-00-00","9999-12-31"))if(isPaid(o,c)&&o.sums[c.k]==null)o.sums[c.k]=o.amount}
     Object.assign(o,{kind,name,amount,freq:kind==="loan"&&fd.get("freq")==="once"?"month":fd.get("freq"),start:fd.get("start")||todayKey(),note:String(fd.get("note")).trim()});
     if(kind==="loan"){o.parts=Math.max(1,parseInt(fd.get("parts"))||1);o.prePaid=Math.min(o.parts,Math.max(0,parseInt(fd.get("prePaid"))||0))}
     if(isNew){if(o.start<o.trackFrom)o.trackFrom=o.start>addDays(todayKey(),-31)?o.start:todayKey();state.payments.push(o)}
@@ -800,19 +1042,53 @@ function sheetRepay(d){
   fd=>{const a=Math.min(left,num(fd.get("a")));if(a<=0){toast("Введи сумму");return false}
     repayDebt(d.id,a);});
 }
+/* repeat rule from the form; keep = old rule when the date did not change (keeps «31-е» after a short month) */
+function repOf(fd,date,keep){
+  const t=fd.get("rep");if(!t)return null;
+  if(t==="day")return{t};
+  if(t==="week"){const wd=fd.getAll("wd").map(Number);return{t,wd:wd.length?wd:[parse(date).getDay()]}}
+  return{t,dom:keep&&keep.t==="month"?keep.dom:parse(date).getDate()};
+}
 function sheetTask(x,date){
-  const isNew=!x;x=x||{title:"",date:date||todayKey(),time:""};
+  const isNew=!x;x=x||{title:"",date:date||todayKey(),time:"",pts:PTS_DEF};
   openSheet(isNew?"Новое дело":"Дело",`
     ${fld("Что сделать",`<input name="title" id="f-ttitle" value="${esc(x.title)}" placeholder="Например, оплатить интернет" list="dl-ttitle" autocomplete="off">`)}
-    ${dlist("dl-ttitle",state.tasks.slice().reverse().map(t=>t.title))}
+    ${dlist("dl-ttitle",state.tasks.slice().reverse().map(t=>t.title).concat(state.plog.slice().reverse().map(e=>e.t)))}
     <div class="two">${fld("День",`<input type="date" name="date" id="f-tdate" value="${x.date}">`)}${fld("Время",`<input type="time" name="time" id="f-ttime" value="${x.time||""}">`)}</div>
+    <div class="field"><span id="pts-lbl">Баллы за выполнение</span><div class="ptsq" role="group" aria-labelledby="pts-lbl">${PTS.map(n=>`<button type="button" data-act="ptsq" data-n="${n}" aria-label="${ptsW(n)}">${n}</button>`).join("")}</div>
+    <label class="ptsin">Своё число<input name="pts" id="f-tpts" type="number" min="0" max="1000" step="1" inputmode="numeric" value="${x.pts||0}"></label></div>
+    ${x.done?"":`${fld("Повторять",`<select name="rep" id="f-trep"><option value="">Не повторять</option>${Object.entries(REP).map(([k,l])=>`<option value="${k}" ${x.rep&&x.rep.t===k?"selected":""}>${l}</option>`).join("")}</select>`)}
+    <div class="wds" id="rep-wd" role="group" aria-label="Дни недели">${[1,2,3,4,5,6,0].map(d=>`<label><input type="checkbox" name="wd" value="${d}" ${x.rep&&x.rep.t==="week"&&x.rep.wd.includes(d)?"checked":""}><span>${WD[d]}</span></label>`).join("")}</div>
+    <p class="note" id="rep-note"></p>`}
     ${x.moved?`<p class="note">Переносилось ${x.moved} ${plural(x.moved,"раз","раза","раз")}, изначально на ${fmtDate(x.from)}.</p>`:""}
-    <div class="actions">${isNew?"":delBtn("del-task",x.id)}${!isNew&&!x.done?`<button type="button" class="btn ghost" data-act="task-tomorrow" data-id="${x.id}">На завтра</button>`:""}<span class="grow"></span><button class="btn pri">${isNew?"Добавить":"Сохранить"}</button></div>`,
+    <div class="actions">${isNew?"":delBtn("del-task",x.id)}${!isNew&&!x.done?`<button type="button" class="btn ghost" data-act="task-tomorrow" data-id="${x.id}">На завтра</button>`:""}${!isNew&&!x.done&&x.rep?`<button type="button" class="btn ghost" data-act="task-skip" data-id="${x.id}">Пропустить</button>`:""}<span class="grow"></span><button class="btn pri">${isNew?"Добавить":"Сохранить"}</button></div>`,
   fd=>{const title=String(fd.get("title")).trim();if(!title){toast("Напиши, что сделать");return false}
     const o=isNew?{id:uid(),done:false,moved:0}:state.tasks.find(t=>t.id===x.id);
     const nd=fd.get("date")||todayKey();if(!isNew&&nd!==o.date){o.moved=0;o.from=null}
-    Object.assign(o,{title,date:nd,time:fd.get("time")||""});
-    if(isNew)state.tasks.push(o);rollover();commit();toast(isNew?"Дело добавлено":"Сохранено");});
+    Object.assign(o,{title,date:nd,time:fd.get("time")||"",pts:toPts(fd.get("pts"))});
+    if(!o.done){
+      const rep=repOf(fd,o.date,x.rep&&nd===x.date?x.rep:null);
+      if(!rep)delete o.rep;
+      else{if(JSON.stringify(rep)!==JSON.stringify(o.rep)&&!isRepDay(rep,o.date)){o.date=nextRep(rep,o.date);o.moved=0;o.from=null}o.rep=rep}
+    }
+    if(isNew)state.tasks.push(o);rollover();commit();toast(isNew?"Дело добавлено":"Сохранено");},
+  f=>{
+    const inp=$("#f-tpts"),mark=()=>f.querySelectorAll(".ptsq button").forEach(b=>{const on=inp.value!==""&&+b.dataset.n===+inp.value;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+    inp.addEventListener("input",()=>{inp.dataset.touched="1";mark()});mark();
+    if(!x.done){
+      const upd=()=>{const t=$("#f-trep").value;$("#rep-wd").hidden=t!=="week";
+        const d=$("#f-tdate").value||todayKey(),rep=repOf(new FormData(f),d,x.rep&&d===x.date?x.rep:null);
+        $("#rep-note").textContent=rep?`${repText(rep)[0].toUpperCase()+repText(rep).slice(1)}. Следующее дело появится, когда отметишь это.`:""};
+      $("#f-trep").addEventListener("change",()=>{const w=[...f.querySelectorAll("[name=wd]")];
+        if($("#f-trep").value==="week"&&!w.some(i=>i.checked)){const g=parse($("#f-tdate").value||todayKey()).getDay();w.find(i=>+i.value===g).checked=true}});
+      f.addEventListener("change",upd);upd();
+    }
+    /* same title as before → suggest the same points */
+    if(isNew)$("#f-ttitle").addEventListener("input",ev=>{
+      if(inp.dataset.touched)return;const v=norm(ev.target.value);
+      const src=v&&(state.tasks.slice().reverse().find(t=>norm(t.title)===v&&t.pts!=null)||state.plog.slice().reverse().find(e=>norm(e.t)===v));
+      inp.value=src?(src.pts??src.p):PTS_DEF;mark()});
+  });
 }
 const QUICK=["Подарки","Праздничный стол","Напитки","Украшения","Одежда","Поездка","Развлечения"];
 function budgetEditor(items){
@@ -882,7 +1158,7 @@ function sheetSearch(){
 /* ---------- home screen shortcuts: ./?new=pay | task | debt ---------- */
 function openLaunch(n){
   const m={pay:["pay",()=>sheetPay()],task:["tasks",()=>sheetTask()],debt:["debts",()=>sheetDebt(null,"out")]}[n];
-  if(!m)return;setTab(m[0],true);render();window.scrollTo({top:0});m[1]();
+  if(!m)return;ui.payView=ui.taskView="list";setTab(m[0],true);render();window.scrollTo({top:0});m[1]();
 }
 function sheetSettings(){
   const L=state.look||{};
@@ -890,7 +1166,7 @@ function sheetSettings(){
     <div class="field"><span>Цветовая тема</span><div class="swatches">${PALETTES.map(([k,l,c])=>`<button type="button" class="sw ${(L.palette||"emerald")===k?"on":""}" data-act="pal" data-p="${k}">${k==="avocado"?`<i class="avo" style="background-image:${AVO_URI}"></i>`:`<i style="background:${c}"></i>`}${l}</button>`).join("")}</div></div>
     <div class="field"><span>Оформление</span><div class="seg" style="margin:0;box-shadow:none;border:1px solid var(--line)">${MODES.map(([k,l])=>`<button type="button" class="${(L.mode||"auto")===k?"on":""}" data-act="mode" data-m="${k}">${l}</button>`).join("")}</div></div>
     ${fld("Валюта",`<select name="cur" id="f-cur">${["₴","$","€","zł","£"].map(c=>`<option ${state.currency===c?"selected":""}>${c}</option>`).join("")}</select>`)}
-    <div class="field"><span>Облако</span><p class="note" id="cloud-status" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">${cloudStatusHtml()}</p>${cloudOn?`<p class="note">Каждое изменение сразу сохраняется в Firebase и появляется на всех устройствах, где открыто это приложение.</p>`:""}</div>
+    <div class="field"><span>Облако</span><p class="note" id="cloud-status" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">${cloudStatusHtml()}</p>${cloudOn?`<p class="note">Каждое изменение сразу сохраняется в Firebase и появляется на всех устройствах, где открыто это приложение.</p>`:""}${account?`<p class="note">Личное хранилище: ${esc(account)}. Доступ к нему по твоему аккаунту Google.</p>`:CLOUD.firebase.apiKey?`<p class="note">${isPrivate()?"Вход не выполнен.":"Сейчас данные в общем хранилище, ключ от него виден в коде сайта. После входа они перейдут в личное."}</p><div class="actions" style="margin:0"><button type="button" class="btn pri" data-act="google">Войти через Google</button></div>`:""}</div>
     ${canInstall()?`<div class="field"><span>Приложение</span><div class="actions" style="margin:0"><button type="button" class="btn" data-act="install">Установить на устройство</button></div></div>`:""}
     <div class="field"><span>Резервная копия</span><div class="actions" style="margin:0"><button type="button" class="btn" data-act="export">Сохранить файл</button><label class="btn" style="cursor:pointer">Загрузить файл<input type="file" accept=".json,application/json" id="f-import" hidden></label></div></div>
     <div class="field"><span>Данные</span><div class="actions" style="margin:0"><button type="button" class="btn ghost" data-act="demo">Заполнить примером</button><button type="button" class="btn danger" data-act="reset" data-confirm="0">Стереть всё</button></div></div>
@@ -918,7 +1194,7 @@ function demo(){
     {id:uid(),dir:"out",who:"Пример: Сергей",amount:3000,paid:1000,due:addDays(t,20),note:"на ремонт",log:[{d:addDays(t,-6),a:1000}]},
     {id:uid(),dir:"in",who:"Пример: Аня",amount:800,paid:0,due:addDays(t,5),note:"билеты в кино",log:[]});
   state.events.push({id:uid(),title:"Пример: день рождения мамы",date:addDays(t,24),kind:"birthday",yearly:true,budget:[{n:"Подарок",a:2500},{n:"Цветы",a:600}]});
-  state.tasks.push({id:uid(),title:"Пример: позвонить в банк",date:addDays(t,-1),done:false,moved:0},{id:uid(),title:"Пример: купить продукты",date:t,done:false,moved:0,time:"18:30"});
+  state.tasks.push({id:uid(),title:"Пример: позвонить в банк",date:addDays(t,-1),done:false,moved:0,pts:10},{id:uid(),title:"Пример: купить продукты",date:t,done:false,moved:0,time:"18:30",pts:5});
   if(!state.hb.newyear)state.hb.newyear=[{n:"Подарки",a:4000},{n:"Праздничный стол",a:3500}];
   rollover();commit();toast("Добавлены примеры, их можно удалить");
 }
@@ -935,7 +1211,7 @@ document.addEventListener("click",e=>{
     case "new-pay":sheetPay();break;case "new-debt":sheetDebt();break;case "new-event":sheetEvent(null,todayKey());break;case "new-task":sheetTask();break;
     case "settings":sheetSettings();break;
     case "search":sheetSearch();break;
-    case "goto":setTab(el.dataset.tab,true);if(el.dataset.f)ui.debtFilter=el.dataset.f;render();window.scrollTo({top:0});break;
+    case "goto":ui.payView=ui.taskView="list";setTab(el.dataset.tab,true);if(el.dataset.f)ui.debtFilter=el.dataset.f;render();window.scrollTo({top:0});break;
     case "toggle-paid":{const k=el.dataset.k;
       if(el.classList.contains("paid"))togglePaid(id,k);
       else celebrate(el,ICON_CHECK+"Оплачено","btn sm paid",()=>togglePaid(id,k));
@@ -953,16 +1229,32 @@ document.addEventListener("click",e=>{
     case "del-debt":removeWithUndo("debts",id,"Долг удалён");break;
     case "share-debt":{const d=state.debts.find(x=>x.id===id);if(d)shareDebt(d);break}
     case "toggle-task":{const x=state.tasks.find(t=>t.id===id);if(!x)break;
-      const go=()=>{const y=state.tasks.find(t=>t.id===id);if(!y)return;y.done=!y.done;y.doneAt=y.done?Date.now():0;if(!y.done)rollover();commit()};
+      const go=()=>{const y=state.tasks.find(t=>t.id===id);if(!y)return;y.done=!y.done;y.doneAt=y.done?Date.now():0;if(!y.done)rollover();commit();
+        if(y.pts){const t=todayKey();toast(y.done?`+${ptsW(y.pts)}, сегодня ${nf.format(ptsSum(ptsIn(t,t)))}`:`Снято ${ptsW(y.pts)}`)}};
       if(x.done)go();else celebrate(el,ICON_CHECK,"check on",go);
       break}
     case "edit-task":sheetTask(state.tasks.find(t=>t.id===id));break;
     case "add-task-on":sheetTask(null,el.dataset.k);break;
     case "task-tomorrow":{const x=state.tasks.find(t=>t.id===id);x.from=x.from||x.date;x.moved=(x.moved||0)+1;x.date=addDays(todayKey(),1);commit();closeSheet();toast("Перенесено на завтра");break}
-    case "del-task":removeWithUndo("tasks",id,"Дело удалено");break;
+    case "task-skip":{const x=state.tasks.find(t=>t.id===id);if(!x||!x.rep)break;const old=clone(x),t=todayKey();
+      x.date=nextRep(x.rep,x.date>t?x.date:t);x.moved=0;x.from=null;commit();closeSheet();
+      toast(`Следующий раз ${fmtDateW(x.date)}`,{undo:()=>{const y=state.tasks.find(t=>t.id===id);if(y){Object.assign(y,old);commit()}}});break}
+    case "del-task":{const x=state.tasks.find(t=>t.id===id),p=x&&x.done&&x.pts||0;
+      state.plog=state.plog.filter(e=>e.id!==id);
+      removeWithUndo("tasks",id,p?`Дело удалено, снято ${ptsW(p)}`:x&&x.rep&&!x.done?"Дело удалено, повтор остановлен":"Дело удалено");break}
+    case "taskv":ui.taskView=el.dataset.f;render();break;
+    case "payv":ui.payView=el.dataset.f;render();break;
+    case "monr":ui.monRange=el.dataset.f;render();break;
+    case "mon-col":ui.monSel=el.dataset.k;render();break;
+    case "google":googleIn();break;
+    case "pts-stats":ui.taskView="stats";setTab("tasks",true);render();window.scrollTo({top:0});break;
+    case "ptsr":ui.ptsRange=el.dataset.f;ui.ptsSel=null;render();break;
+    case "pts-col":ui.ptsSel=el.dataset.k;render();break;
+    case "pts-share":sharePts();break;
+    case "ptsq":{const i=$("#f-tpts");i.value=el.dataset.n;i.dispatchEvent(new Event("input"));break}
     case "clear-done":{const removed=state.tasks.filter(x=>x.done);if(!removed.length)break;
       state.tasks=state.tasks.filter(x=>!x.done);commit();
-      toast(`Очищено: ${removed.length}`,{undo:()=>{const ids=new Set(state.tasks.map(x=>x.id));state.tasks.push(...removed.filter(x=>!ids.has(x.id)));commit();toast("Восстановлено")}});
+      toast(`Очищено: ${removed.length}. Баллы сохранены`,{undo:()=>{const ids=new Set(state.tasks.map(x=>x.id));state.tasks.push(...removed.filter(x=>!ids.has(x.id)));commit();toast("Восстановлено")}});
       break}
     case "occ":sheetOcc(el.dataset.ref,el.dataset.date);break;
     case "del-event":removeWithUndo("events",id,"Событие удалено");break;
@@ -1001,13 +1293,13 @@ function toast(msg,opt){
 
 /* day change watcher: tasks roll over at midnight */
 let lastDay=todayKey();
-setInterval(()=>{const t=todayKey();if(t!==lastDay){lastDay=t;if(rollover())commit();else render()}},30000);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){const t=todayKey();if(t!==lastDay){lastDay=t;if(rollover())commit();else render()}}});
+setInterval(()=>{const t=todayKey();if(t!==lastDay){lastDay=t;rollover();settle()}},30000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){const t=todayKey();if(t!==lastDay){lastDay=t;rollover();settle()}}});
 
 let launch=null;
 try{launch=new URLSearchParams(location.search).get("new");if(launch)history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
 histInit();
-if(rollover())commit();else render();
+rollover();settle();
 if(launch)openLaunch(launch);
 startCloud();
 if("serviceWorker" in navigator&&canInstall())navigator.serviceWorker.register("sw.js").catch(()=>{});
