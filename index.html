@@ -7,7 +7,9 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- fonts load in the background: the first paint does not wait for them -->
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Unbounded:wght@500;600;700&amp;display=swap">
 <style>
 /* Layout: one phone-width column, sticky header, fixed bottom tab bar; money in mono, headings in Unbounded */
 :root{
@@ -75,9 +77,7 @@ h2.sec .more{margin-left:auto;font-family:var(--f-body);font-size:13px;font-weig
 .hero{background:var(--accent);color:var(--accent-ink);border-radius:20px;padding:18px;display:grid;gap:14px;position:relative;overflow:hidden}
 .hero>*{position:relative;z-index:1}
 /* Avocado theme: scattered small avocados on the page, one big avocado in the summary card */
-:root[data-palette="avocado"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22170%22 height=%22170%22 viewBox=%220 0 170 170%22%3E%3Cg opacity=%220.17%22%3E%3Cg transform=%22translate(18 20) rotate(-20 32 32) scale(0.42)%22%3E%3Cdefs%3E%3CradialGradient id=%22t0%22 cx=%2250%25%22 cy=%2266%25%22 r=%2255%25%22%3E%3Cstop offset=%220%22 stop-color=%22%23EEF6BC%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B3D25B%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d=%22M32 3C21.5 3 17.5 13 16.3 21.5 14.6 29.8 7 35.6 7 46.2 7 56.6 18.2 62 32 62s25-5.4 25-15.8c0-10.6-7.6-16.4-9.3-24.7C46.5 13 42.5 3 32 3z%22 fill=%22%232E5A1B%22/%3E%3Cpath d=%22M32 7.6c-7.9 0-11 8.1-12.1 15.2-1.7 8.6-8.4 13.6-8.4 23.3 0 8.5 9.2 12.7 20.5 12.7s20.5-4.2 20.5-12.7c0-9.7-6.7-14.7-8.4-23.3C43 15.7 39.9 7.6 32 7.6z%22 fill=%22url(%23t0)%22/%3E%3Ccircle cx=%2232%22 cy=%2243.5%22 r=%2210.5%22 fill=%22%238A5528%22/%3E%3Ccircle cx=%2228.4%22 cy=%2239.8%22 r=%223.3%22 fill=%22%23BC8752%22/%3E%3C/g%3E%3Cg transform=%22translate(92 10) rotate(25 32 32) scale(0.36)%22%3E%3Cpath d=%22M32 3C21.5 3 17.5 13 16.3 21.5 14.6 29.8 7 35.6 7 46.2 7 56.6 18.2 62 32 62s25-5.4 25-15.8c0-10.6-7.6-16.4-9.3-24.7C46.5 13 42.5 3 32 3z%22 fill=%22%232E5A1B%22/%3E%3Cpath d=%22M24 20c1.5-6 4.5-9.5 8-10%22 stroke=%22%235E8C2A%22 stroke-width=%222.4%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3Cg transform=%22translate(130 70) rotate(-35 32 32) scale(0.4)%22%3E%3Cdefs%3E%3CradialGradient id=%22t2%22 cx=%2250%25%22 cy=%2266%25%22 r=%2255%25%22%3E%3Cstop offset=%220%22 stop-color=%22%23EEF6BC%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B3D25B%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d=%22M32 3C21.5 3 17.5 13 16.3 21.5 14.6 29.8 7 35.6 7 46.2 7 56.6 18.2 62 32 62s25-5.4 25-15.8c0-10.6-7.6-16.4-9.3-24.7C46.5 13 42.5 3 32 3z%22 fill=%22%232E5A1B%22/%3E%3Cpath d=%22M32 7.6c-7.9 0-11 8.1-12.1 15.2-1.7 8.6-8.4 13.6-8.4 23.3 0 8.5 9.2 12.7 20.5 12.7s20.5-4.2 20.5-12.7c0-9.7-6.7-14.7-8.4-23.3C43 15.7 39.9 7.6 32 7.6z%22 fill=%22url(%23t2)%22/%3E%3Ccircle cx=%2232%22 cy=%2243.5%22 r=%2210.5%22 fill=%22%238A5528%22/%3E%3Ccircle cx=%2228.4%22 cy=%2239.8%22 r=%223.3%22 fill=%22%23BC8752%22/%3E%3C/g%3E%3Cg transform=%22translate(54 78) rotate(15 32 32) scale(0.44)%22%3E%3Cdefs%3E%3CradialGradient id=%22t3%22 cx=%2250%25%22 cy=%2266%25%22 r=%2255%25%22%3E%3Cstop offset=%220%22 stop-color=%22%23EEF6BC%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B3D25B%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d=%22M32 3C21.5 3 17.5 13 16.3 21.5 14.6 29.8 7 35.6 7 46.2 7 56.6 18.2 62 32 62s25-5.4 25-15.8c0-10.6-7.6-16.4-9.3-24.7C46.5 13 42.5 3 32 3z%22 fill=%22%232E5A1B%22/%3E%3Cpath d=%22M32 7.6c-7.9 0-11 8.1-12.1 15.2-1.7 8.6-8.4 13.6-8.4 23.3 0 8.5 9.2 12.7 20.5 12.7s20.5-4.2 20.5-12.7c0-9.7-6.7-14.7-8.4-23.3C43 15.7 39.9 7.6 32 7.6z%22 fill=%22url(%23t3)%22/%3E%3Ccircle cx=%2232%22 cy=%2243.5%22 r=%2210.5%22 fill=%22%238A5528%22/%3E%3Ccircle cx=%2228.4%22 cy=%2239.8%22 r=%223.3%22 fill=%22%23BC8752%22/%3E%3C/g%3E%3Cg transform=%22translate(8 112) rotate(40 32 32) scale(0.34)%22%3E%3Cpath d=%22M32 3C21.5 3 17.5 13 16.3 21.5 14.6 29.8 7 35.6 7 46.2 7 56.6 18.2 62 32 62s25-5.4 25-15.8c0-10.6-7.6-16.4-9.3-24.7C46.5 13 42.5 3 32 3z%22 fill=%22%232E5A1B%22/%3E%3Cpath d=%22M24 20c1.5-6 4.5-9.5 8-10%22 stroke=%22%235E8C2A%22 stroke-width=%222.4%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3Cg transform=%22translate(98 118) rotate(-10 32 32) scale(0.4)%22%3E%3Cdefs%3E%3CradialGradient id=%22t5%22 cx=%2250%25%22 cy=%2266%25%22 r=%2255%25%22%3E%3Cstop offset=%220%22 stop-color=%22%23EEF6BC%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B3D25B%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d=%22M32 3C21.5 3 17.5 13 16.3 21.5 14.6 29.8 7 35.6 7 46.2 7 56.6 18.2 62 32 62s25-5.4 25-15.8c0-10.6-7.6-16.4-9.3-24.7C46.5 13 42.5 3 32 3z%22 fill=%22%232E5A1B%22/%3E%3Cpath d=%22M32 7.6c-7.9 0-11 8.1-12.1 15.2-1.7 8.6-8.4 13.6-8.4 23.3 0 8.5 9.2 12.7 20.5 12.7s20.5-4.2 20.5-12.7c0-9.7-6.7-14.7-8.4-23.3C43 15.7 39.9 7.6 32 7.6z%22 fill=%22url(%23t5)%22/%3E%3Ccircle cx=%2232%22 cy=%2243.5%22 r=%2210.5%22 fill=%22%238A5528%22/%3E%3Ccircle cx=%2228.4%22 cy=%2239.8%22 r=%223.3%22 fill=%22%23BC8752%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");background-size:170px 170px}
-@media (prefers-color-scheme: dark){:root[data-palette="avocado"]:not([data-theme="light"]) body{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22170%22 height=%22170%22 viewBox=%220 0 170 170%22%3E%3Cg opacity=%220.13%22%3E%3Cg transform=%22translate(18 20) rotate(-20 32 32) scale(0.42)%22%3E%3Cdefs%3E%3CradialGradient id=%22t0%22 cx=%2250%25%22 cy=%2266%25%22 r=%2255%25%22%3E%3Cstop offset=%220%22 stop-color=%22%23EEF6BC%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B3D25B%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d=%22M32 3C21.5 3 17.5 13 16.3 21.5 14.6 29.8 7 35.6 7 46.2 7 56.6 18.2 62 32 62s25-5.4 25-15.8c0-10.6-7.6-16.4-9.3-24.7C46.5 13 42.5 3 32 3z%22 fill=%22%232E5A1B%22/%3E%3Cpath d=%22M32 7.6c-7.9 0-11 8.1-12.1 15.2-1.7 8.6-8.4 13.6-8.4 23.3 0 8.5 9.2 12.7 20.5 12.7s20.5-4.2 20.5-12.7c0-9.7-6.7-14.7-8.4-23.3C43 15.7 39.9 7.6 32 7.6z%22 fill=%22url(%23t0)%22/%3E%3Ccircle cx=%2232%22 cy=%2243.5%22 r=%2210.5%22 fill=%22%238A5528%22/%3E%3Ccircle cx=%2228.4%22 cy=%2239.8%22 r=%223.3%22 fill=%22%23BC8752%22/%3E%3C/g%3E%3Cg transform=%22translate(92 10) rotate(25 32 32) scale(0.36)%22%3E%3Cpath d=%22M32 3C21.5 3 17.5 13 16.3 21.5 14.6 29.8 7 35.6 7 46.2 7 56.6 18.2 62 32 62s25-5.4 25-15.8c0-10.6-7.6-16.4-9.3-24.7C46.5 13 42.5 3 32 3z%22 fill=%22%232E5A1B%22/%3E%3Cpath d=%22M24 20c1.5-6 4.5-9.5 8-10%22 stroke=%22%235E8C2A%22 stroke-width=%222.4%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3Cg transform=%22translate(130 70) rotate(-35 32 32) scale(0.4)%22%3E%3Cdefs%3E%3CradialGradient id=%22t2%22 cx=%2250%25%22 cy=%2266%25%22 r=%2255%25%22%3E%3Cstop offset=%220%22 stop-color=%22%23EEF6BC%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B3D25B%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d=%22M32 3C21.5 3 17.5 13 16.3 21.5 14.6 29.8 7 35.6 7 46.2 7 56.6 18.2 62 32 62s25-5.4 25-15.8c0-10.6-7.6-16.4-9.3-24.7C46.5 13 42.5 3 32 3z%22 fill=%22%232E5A1B%22/%3E%3Cpath d=%22M32 7.6c-7.9 0-11 8.1-12.1 15.2-1.7 8.6-8.4 13.6-8.4 23.3 0 8.5 9.2 12.7 20.5 12.7s20.5-4.2 20.5-12.7c0-9.7-6.7-14.7-8.4-23.3C43 15.7 39.9 7.6 32 7.6z%22 fill=%22url(%23t2)%22/%3E%3Ccircle cx=%2232%22 cy=%2243.5%22 r=%2210.5%22 fill=%22%238A5528%22/%3E%3Ccircle cx=%2228.4%22 cy=%2239.8%22 r=%223.3%22 fill=%22%23BC8752%22/%3E%3C/g%3E%3Cg transform=%22translate(54 78) rotate(15 32 32) scale(0.44)%22%3E%3Cdefs%3E%3CradialGradient id=%22t3%22 cx=%2250%25%22 cy=%2266%25%22 r=%2255%25%22%3E%3Cstop offset=%220%22 stop-color=%22%23EEF6BC%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B3D25B%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d=%22M32 3C21.5 3 17.5 13 16.3 21.5 14.6 29.8 7 35.6 7 46.2 7 56.6 18.2 62 32 62s25-5.4 25-15.8c0-10.6-7.6-16.4-9.3-24.7C46.5 13 42.5 3 32 3z%22 fill=%22%232E5A1B%22/%3E%3Cpath d=%22M32 7.6c-7.9 0-11 8.1-12.1 15.2-1.7 8.6-8.4 13.6-8.4 23.3 0 8.5 9.2 12.7 20.5 12.7s20.5-4.2 20.5-12.7c0-9.7-6.7-14.7-8.4-23.3C43 15.7 39.9 7.6 32 7.6z%22 fill=%22url(%23t3)%22/%3E%3Ccircle cx=%2232%22 cy=%2243.5%22 r=%2210.5%22 fill=%22%238A5528%22/%3E%3Ccircle cx=%2228.4%22 cy=%2239.8%22 r=%223.3%22 fill=%22%23BC8752%22/%3E%3C/g%3E%3Cg transform=%22translate(8 112) rotate(40 32 32) scale(0.34)%22%3E%3Cpath d=%22M32 3C21.5 3 17.5 13 16.3 21.5 14.6 29.8 7 35.6 7 46.2 7 56.6 18.2 62 32 62s25-5.4 25-15.8c0-10.6-7.6-16.4-9.3-24.7C46.5 13 42.5 3 32 3z%22 fill=%22%232E5A1B%22/%3E%3Cpath d=%22M24 20c1.5-6 4.5-9.5 8-10%22 stroke=%22%235E8C2A%22 stroke-width=%222.4%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3Cg transform=%22translate(98 118) rotate(-10 32 32) scale(0.4)%22%3E%3Cdefs%3E%3CradialGradient id=%22t5%22 cx=%2250%25%22 cy=%2266%25%22 r=%2255%25%22%3E%3Cstop offset=%220%22 stop-color=%22%23EEF6BC%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B3D25B%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d=%22M32 3C21.5 3 17.5 13 16.3 21.5 14.6 29.8 7 35.6 7 46.2 7 56.6 18.2 62 32 62s25-5.4 25-15.8c0-10.6-7.6-16.4-9.3-24.7C46.5 13 42.5 3 32 3z%22 fill=%22%232E5A1B%22/%3E%3Cpath d=%22M32 7.6c-7.9 0-11 8.1-12.1 15.2-1.7 8.6-8.4 13.6-8.4 23.3 0 8.5 9.2 12.7 20.5 12.7s20.5-4.2 20.5-12.7c0-9.7-6.7-14.7-8.4-23.3C43 15.7 39.9 7.6 32 7.6z%22 fill=%22url(%23t5)%22/%3E%3Ccircle cx=%2232%22 cy=%2243.5%22 r=%2210.5%22 fill=%22%238A5528%22/%3E%3Ccircle cx=%2228.4%22 cy=%2239.8%22 r=%223.3%22 fill=%22%23BC8752%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}}
-:root[data-palette="avocado"][data-theme="dark"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22170%22 height=%22170%22 viewBox=%220 0 170 170%22%3E%3Cg opacity=%220.13%22%3E%3Cg transform=%22translate(18 20) rotate(-20 32 32) scale(0.42)%22%3E%3Cdefs%3E%3CradialGradient id=%22t0%22 cx=%2250%25%22 cy=%2266%25%22 r=%2255%25%22%3E%3Cstop offset=%220%22 stop-color=%22%23EEF6BC%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B3D25B%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d=%22M32 3C21.5 3 17.5 13 16.3 21.5 14.6 29.8 7 35.6 7 46.2 7 56.6 18.2 62 32 62s25-5.4 25-15.8c0-10.6-7.6-16.4-9.3-24.7C46.5 13 42.5 3 32 3z%22 fill=%22%232E5A1B%22/%3E%3Cpath d=%22M32 7.6c-7.9 0-11 8.1-12.1 15.2-1.7 8.6-8.4 13.6-8.4 23.3 0 8.5 9.2 12.7 20.5 12.7s20.5-4.2 20.5-12.7c0-9.7-6.7-14.7-8.4-23.3C43 15.7 39.9 7.6 32 7.6z%22 fill=%22url(%23t0)%22/%3E%3Ccircle cx=%2232%22 cy=%2243.5%22 r=%2210.5%22 fill=%22%238A5528%22/%3E%3Ccircle cx=%2228.4%22 cy=%2239.8%22 r=%223.3%22 fill=%22%23BC8752%22/%3E%3C/g%3E%3Cg transform=%22translate(92 10) rotate(25 32 32) scale(0.36)%22%3E%3Cpath d=%22M32 3C21.5 3 17.5 13 16.3 21.5 14.6 29.8 7 35.6 7 46.2 7 56.6 18.2 62 32 62s25-5.4 25-15.8c0-10.6-7.6-16.4-9.3-24.7C46.5 13 42.5 3 32 3z%22 fill=%22%232E5A1B%22/%3E%3Cpath d=%22M24 20c1.5-6 4.5-9.5 8-10%22 stroke=%22%235E8C2A%22 stroke-width=%222.4%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3Cg transform=%22translate(130 70) rotate(-35 32 32) scale(0.4)%22%3E%3Cdefs%3E%3CradialGradient id=%22t2%22 cx=%2250%25%22 cy=%2266%25%22 r=%2255%25%22%3E%3Cstop offset=%220%22 stop-color=%22%23EEF6BC%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B3D25B%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d=%22M32 3C21.5 3 17.5 13 16.3 21.5 14.6 29.8 7 35.6 7 46.2 7 56.6 18.2 62 32 62s25-5.4 25-15.8c0-10.6-7.6-16.4-9.3-24.7C46.5 13 42.5 3 32 3z%22 fill=%22%232E5A1B%22/%3E%3Cpath d=%22M32 7.6c-7.9 0-11 8.1-12.1 15.2-1.7 8.6-8.4 13.6-8.4 23.3 0 8.5 9.2 12.7 20.5 12.7s20.5-4.2 20.5-12.7c0-9.7-6.7-14.7-8.4-23.3C43 15.7 39.9 7.6 32 7.6z%22 fill=%22url(%23t2)%22/%3E%3Ccircle cx=%2232%22 cy=%2243.5%22 r=%2210.5%22 fill=%22%238A5528%22/%3E%3Ccircle cx=%2228.4%22 cy=%2239.8%22 r=%223.3%22 fill=%22%23BC8752%22/%3E%3C/g%3E%3Cg transform=%22translate(54 78) rotate(15 32 32) scale(0.44)%22%3E%3Cdefs%3E%3CradialGradient id=%22t3%22 cx=%2250%25%22 cy=%2266%25%22 r=%2255%25%22%3E%3Cstop offset=%220%22 stop-color=%22%23EEF6BC%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B3D25B%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d=%22M32 3C21.5 3 17.5 13 16.3 21.5 14.6 29.8 7 35.6 7 46.2 7 56.6 18.2 62 32 62s25-5.4 25-15.8c0-10.6-7.6-16.4-9.3-24.7C46.5 13 42.5 3 32 3z%22 fill=%22%232E5A1B%22/%3E%3Cpath d=%22M32 7.6c-7.9 0-11 8.1-12.1 15.2-1.7 8.6-8.4 13.6-8.4 23.3 0 8.5 9.2 12.7 20.5 12.7s20.5-4.2 20.5-12.7c0-9.7-6.7-14.7-8.4-23.3C43 15.7 39.9 7.6 32 7.6z%22 fill=%22url(%23t3)%22/%3E%3Ccircle cx=%2232%22 cy=%2243.5%22 r=%2210.5%22 fill=%22%238A5528%22/%3E%3Ccircle cx=%2228.4%22 cy=%2239.8%22 r=%223.3%22 fill=%22%23BC8752%22/%3E%3C/g%3E%3Cg transform=%22translate(8 112) rotate(40 32 32) scale(0.34)%22%3E%3Cpath d=%22M32 3C21.5 3 17.5 13 16.3 21.5 14.6 29.8 7 35.6 7 46.2 7 56.6 18.2 62 32 62s25-5.4 25-15.8c0-10.6-7.6-16.4-9.3-24.7C46.5 13 42.5 3 32 3z%22 fill=%22%232E5A1B%22/%3E%3Cpath d=%22M24 20c1.5-6 4.5-9.5 8-10%22 stroke=%22%235E8C2A%22 stroke-width=%222.4%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3Cg transform=%22translate(98 118) rotate(-10 32 32) scale(0.4)%22%3E%3Cdefs%3E%3CradialGradient id=%22t5%22 cx=%2250%25%22 cy=%2266%25%22 r=%2255%25%22%3E%3Cstop offset=%220%22 stop-color=%22%23EEF6BC%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B3D25B%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d=%22M32 3C21.5 3 17.5 13 16.3 21.5 14.6 29.8 7 35.6 7 46.2 7 56.6 18.2 62 32 62s25-5.4 25-15.8c0-10.6-7.6-16.4-9.3-24.7C46.5 13 42.5 3 32 3z%22 fill=%22%232E5A1B%22/%3E%3Cpath d=%22M32 7.6c-7.9 0-11 8.1-12.1 15.2-1.7 8.6-8.4 13.6-8.4 23.3 0 8.5 9.2 12.7 20.5 12.7s20.5-4.2 20.5-12.7c0-9.7-6.7-14.7-8.4-23.3C43 15.7 39.9 7.6 32 7.6z%22 fill=%22url(%23t5)%22/%3E%3Ccircle cx=%2232%22 cy=%2243.5%22 r=%2210.5%22 fill=%22%238A5528%22/%3E%3Ccircle cx=%2228.4%22 cy=%2239.8%22 r=%223.3%22 fill=%22%23BC8752%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+:root[data-palette="avocado"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22170%22 height=%22170%22 viewBox=%220 0 170 170%22%3E%3Cg opacity=%220.15%22%3E%3Cg transform=%22translate(18 20) rotate(-20 32 32) scale(0.42)%22%3E%3Cdefs%3E%3CradialGradient id=%22t0%22 cx=%2250%25%22 cy=%2266%25%22 r=%2255%25%22%3E%3Cstop offset=%220%22 stop-color=%22%23EEF6BC%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B3D25B%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d=%22M32 3C21.5 3 17.5 13 16.3 21.5 14.6 29.8 7 35.6 7 46.2 7 56.6 18.2 62 32 62s25-5.4 25-15.8c0-10.6-7.6-16.4-9.3-24.7C46.5 13 42.5 3 32 3z%22 fill=%22%232E5A1B%22/%3E%3Cpath d=%22M32 7.6c-7.9 0-11 8.1-12.1 15.2-1.7 8.6-8.4 13.6-8.4 23.3 0 8.5 9.2 12.7 20.5 12.7s20.5-4.2 20.5-12.7c0-9.7-6.7-14.7-8.4-23.3C43 15.7 39.9 7.6 32 7.6z%22 fill=%22url(%23t0)%22/%3E%3Ccircle cx=%2232%22 cy=%2243.5%22 r=%2210.5%22 fill=%22%238A5528%22/%3E%3Ccircle cx=%2228.4%22 cy=%2239.8%22 r=%223.3%22 fill=%22%23BC8752%22/%3E%3C/g%3E%3Cg transform=%22translate(92 10) rotate(25 32 32) scale(0.36)%22%3E%3Cpath d=%22M32 3C21.5 3 17.5 13 16.3 21.5 14.6 29.8 7 35.6 7 46.2 7 56.6 18.2 62 32 62s25-5.4 25-15.8c0-10.6-7.6-16.4-9.3-24.7C46.5 13 42.5 3 32 3z%22 fill=%22%232E5A1B%22/%3E%3Cpath d=%22M24 20c1.5-6 4.5-9.5 8-10%22 stroke=%22%235E8C2A%22 stroke-width=%222.4%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3Cg transform=%22translate(130 70) rotate(-35 32 32) scale(0.4)%22%3E%3Cdefs%3E%3CradialGradient id=%22t2%22 cx=%2250%25%22 cy=%2266%25%22 r=%2255%25%22%3E%3Cstop offset=%220%22 stop-color=%22%23EEF6BC%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B3D25B%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d=%22M32 3C21.5 3 17.5 13 16.3 21.5 14.6 29.8 7 35.6 7 46.2 7 56.6 18.2 62 32 62s25-5.4 25-15.8c0-10.6-7.6-16.4-9.3-24.7C46.5 13 42.5 3 32 3z%22 fill=%22%232E5A1B%22/%3E%3Cpath d=%22M32 7.6c-7.9 0-11 8.1-12.1 15.2-1.7 8.6-8.4 13.6-8.4 23.3 0 8.5 9.2 12.7 20.5 12.7s20.5-4.2 20.5-12.7c0-9.7-6.7-14.7-8.4-23.3C43 15.7 39.9 7.6 32 7.6z%22 fill=%22url(%23t2)%22/%3E%3Ccircle cx=%2232%22 cy=%2243.5%22 r=%2210.5%22 fill=%22%238A5528%22/%3E%3Ccircle cx=%2228.4%22 cy=%2239.8%22 r=%223.3%22 fill=%22%23BC8752%22/%3E%3C/g%3E%3Cg transform=%22translate(54 78) rotate(15 32 32) scale(0.44)%22%3E%3Cdefs%3E%3CradialGradient id=%22t3%22 cx=%2250%25%22 cy=%2266%25%22 r=%2255%25%22%3E%3Cstop offset=%220%22 stop-color=%22%23EEF6BC%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B3D25B%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d=%22M32 3C21.5 3 17.5 13 16.3 21.5 14.6 29.8 7 35.6 7 46.2 7 56.6 18.2 62 32 62s25-5.4 25-15.8c0-10.6-7.6-16.4-9.3-24.7C46.5 13 42.5 3 32 3z%22 fill=%22%232E5A1B%22/%3E%3Cpath d=%22M32 7.6c-7.9 0-11 8.1-12.1 15.2-1.7 8.6-8.4 13.6-8.4 23.3 0 8.5 9.2 12.7 20.5 12.7s20.5-4.2 20.5-12.7c0-9.7-6.7-14.7-8.4-23.3C43 15.7 39.9 7.6 32 7.6z%22 fill=%22url(%23t3)%22/%3E%3Ccircle cx=%2232%22 cy=%2243.5%22 r=%2210.5%22 fill=%22%238A5528%22/%3E%3Ccircle cx=%2228.4%22 cy=%2239.8%22 r=%223.3%22 fill=%22%23BC8752%22/%3E%3C/g%3E%3Cg transform=%22translate(8 112) rotate(40 32 32) scale(0.34)%22%3E%3Cpath d=%22M32 3C21.5 3 17.5 13 16.3 21.5 14.6 29.8 7 35.6 7 46.2 7 56.6 18.2 62 32 62s25-5.4 25-15.8c0-10.6-7.6-16.4-9.3-24.7C46.5 13 42.5 3 32 3z%22 fill=%22%232E5A1B%22/%3E%3Cpath d=%22M24 20c1.5-6 4.5-9.5 8-10%22 stroke=%22%235E8C2A%22 stroke-width=%222.4%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3Cg transform=%22translate(98 118) rotate(-10 32 32) scale(0.4)%22%3E%3Cdefs%3E%3CradialGradient id=%22t5%22 cx=%2250%25%22 cy=%2266%25%22 r=%2255%25%22%3E%3Cstop offset=%220%22 stop-color=%22%23EEF6BC%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B3D25B%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d=%22M32 3C21.5 3 17.5 13 16.3 21.5 14.6 29.8 7 35.6 7 46.2 7 56.6 18.2 62 32 62s25-5.4 25-15.8c0-10.6-7.6-16.4-9.3-24.7C46.5 13 42.5 3 32 3z%22 fill=%22%232E5A1B%22/%3E%3Cpath d=%22M32 7.6c-7.9 0-11 8.1-12.1 15.2-1.7 8.6-8.4 13.6-8.4 23.3 0 8.5 9.2 12.7 20.5 12.7s20.5-4.2 20.5-12.7c0-9.7-6.7-14.7-8.4-23.3C43 15.7 39.9 7.6 32 7.6z%22 fill=%22url(%23t5)%22/%3E%3Ccircle cx=%2232%22 cy=%2243.5%22 r=%2210.5%22 fill=%22%238A5528%22/%3E%3Ccircle cx=%2228.4%22 cy=%2239.8%22 r=%223.3%22 fill=%22%23BC8752%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");background-size:170px 170px}
 :root[data-palette="avocado"] .hero::after{content:"";position:absolute;z-index:0;top:-14px;right:-12px;width:118px;height:118px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3CradialGradient id=%22g%22 cx=%2250%25%22 cy=%2266%25%22 r=%2255%25%22%3E%3Cstop offset=%220%22 stop-color=%22%23EEF6BC%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B3D25B%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d=%22M32 3C21.5 3 17.5 13 16.3 21.5 14.6 29.8 7 35.6 7 46.2 7 56.6 18.2 62 32 62s25-5.4 25-15.8c0-10.6-7.6-16.4-9.3-24.7C46.5 13 42.5 3 32 3z%22 fill=%22%232E5A1B%22/%3E%3Cpath d=%22M32 7.6c-7.9 0-11 8.1-12.1 15.2-1.7 8.6-8.4 13.6-8.4 23.3 0 8.5 9.2 12.7 20.5 12.7s20.5-4.2 20.5-12.7c0-9.7-6.7-14.7-8.4-23.3C43 15.7 39.9 7.6 32 7.6z%22 fill=%22url(%23g)%22/%3E%3Ccircle cx=%2232%22 cy=%2243.5%22 r=%2210.5%22 fill=%22%238A5528%22/%3E%3Ccircle cx=%2228.4%22 cy=%2239.8%22 r=%223.3%22 fill=%22%23BC8752%22/%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(16deg);pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
 .sw i.avo{border-radius:0;box-shadow:none;background-size:contain;background-repeat:no-repeat;background-position:center}
 .hero .lbl{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
@@ -244,6 +244,33 @@ button.chip{border:0;font-family:var(--f-body);cursor:pointer}
 .ptab th{font-size:12px;color:var(--muted);font-weight:600;text-align:left;padding:0 0 6px}
 .ptab td{border-top:1px solid var(--line);padding:9px 0;overflow-wrap:anywhere}
 .ptab th+th,.ptab td+td{text-align:right;padding-left:14px;white-space:nowrap}
+/* comfort: bigger touch areas, no double-tap zoom, page does not scroll under an open sheet */
+html{scrollbar-gutter:stable}
+html.lock{overflow:hidden}
+button,label,.tap{touch-action:manipulation}
+.iconbtn{width:42px;height:42px;flex:none}
+.btn.sm{min-height:38px}
+.seg button{min-height:40px}
+.brow{grid-template-columns:1fr 110px 40px} .brow button{height:40px}
+.chips button{min-height:36px}
+.check,h2.sec .more{position:relative}
+.check::after{content:"";position:absolute;inset:-11px}
+h2.sec .more::after{content:"";position:absolute;inset:-12px -8px}
+.radios label{position:relative}
+.end{display:flex;align-items:center;gap:12px;flex:none}
+.actions .btn.pri:last-child{margin-left:auto}
+.brand{white-space:nowrap}
+.sync{min-width:0}.sync i{flex:none}.sync span{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:460px){.end{flex-direction:column;align-items:flex-end;gap:6px}}
+@media (max-width:380px){.brand{font-size:16px}.top{gap:8px}}
+.sheet{max-height:92dvh;overscroll-behavior:contain;padding-bottom:0;outline:none}
+.sheet-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}
+.sheet-head h3{flex:1;min-width:0;margin:0;padding-top:7px;overflow-wrap:anywhere}
+.sheet-x{width:40px;height:40px;flex:none;border:0;border-radius:12px;background:var(--surface-2);color:var(--muted);display:grid;place-items:center}
+.sheet-x svg{width:18px;height:18px}
+.sheet .form{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+.sheet .form>.actions:last-child{position:sticky;bottom:0;z-index:2;background:var(--surface);border-top:1px solid var(--line);margin:4px 0 calc(-18px - env(safe-area-inset-bottom,0px));padding:10px 0 calc(14px + env(safe-area-inset-bottom,0px))}
+.hero .late{border:0;background:color-mix(in srgb,var(--accent-ink) 16%,transparent);color:inherit;border-radius:12px;padding:10px 12px;min-height:40px;display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:13px;text-align:left}
 textarea.io{width:100%;min-height:120px;font-family:var(--f-mono);font-size:12px}
 </style>
 </head><body>
@@ -286,7 +313,16 @@ const dim=(y,m)=>new Date(y,m+1,0).getDate();
 const addDays=(k,n)=>{const d=parse(k);d.setDate(d.getDate()+n);return key(d)};
 const diffDays=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
 const clone=o=>JSON.parse(JSON.stringify(o));
-const num=v=>{const n=parseFloat(String(v).replace(/\s/g,"").replace(",","."));return isFinite(n)?Math.round(n*100)/100:0};
+/* «1 200,50», «1.200,50», «1,200.50» → 1200.5; a separator followed by exactly 3 digits is a thousands one */
+const num=v=>{
+  let t=String(v??"").replace(/[^\d.,-]/g,"");
+  const i=Math.max(t.lastIndexOf("."),t.lastIndexOf(","));
+  if(i>=0){
+    const a=t.slice(0,i),b=t.slice(i+1),only=!/[.,]/.test(a),same=a.includes(t[i]);
+    t=same||(only&&b.length===3&&/^-?[1-9]\d*$/.test(a))?(a+b).replace(/[.,]/g,""):a.replace(/[.,]/g,"")+"."+b;
+  }
+  const n=parseFloat(t);return isFinite(n)?Math.round(n*100)/100:0};
+const round2=v=>Math.round(v*100)/100;
 const nf=new Intl.NumberFormat("ru-RU",{maximumFractionDigits:2});
 const money=v=>`${nf.format(Math.round(v*100)/100)} ${state.currency||"₴"}`;
 const MONTHS_GEN=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
@@ -294,8 +330,10 @@ const MONTHS=["январь","февраль","март","апрель","май"
 const MONTHS_PREP=["январе","феврале","марте","апреле","мае","июне","июле","августе","сентябре","октябре","ноябре","декабре"];
 const MSHORT=["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"];
 const WD=["вс","пн","вт","ср","чт","пт","сб"];
-const fmtDate=k=>{const d=parse(k);return `${d.getDate()} ${MONTHS_GEN[d.getMonth()]}`};
-const fmtDateW=k=>{const d=parse(k);return `${WD[d.getDay()]}, ${d.getDate()} ${MONTHS_GEN[d.getMonth()]}`};
+/* the year is shown only when it is not the current one */
+const yr=d=>d.getFullYear()===new Date().getFullYear()?"":" "+d.getFullYear();
+const fmtDate=k=>{const d=parse(k);return `${d.getDate()} ${MONTHS_GEN[d.getMonth()]}${yr(d)}`};
+const fmtDateW=k=>{const d=parse(k);return `${WD[d.getDay()]}, ${d.getDate()} ${MONTHS_GEN[d.getMonth()]}${yr(d)}`};
 function plural(n,a,b,c){n=Math.abs(n)%100;const n1=n%10;if(n>10&&n<20)return c;if(n1>1&&n1<5)return b;if(n1===1)return a;return c}
 function relDay(k){const d=diffDays(todayKey(),k);if(d===0)return"сегодня";if(d===1)return"завтра";if(d===-1)return"вчера";if(d>1)return`через ${d} ${plural(d,"день","дня","дней")}`;return`${-d} ${plural(-d,"день","дня","дней")} назад`}
 const ICON_CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -308,8 +346,26 @@ function dlist(id,vals){const u=[...new Set(vals.map(v=>String(v??"").trim()).fi
 /* ---------- state ---------- */
 const LS="svoy-schet-v1";
 const blank=()=>({v:1,currency:"₴",payments:[],debts:[],tasks:[],events:[],hb:{},hiddenHol:[],plog:[],bank:[],rate:1,updatedAt:0});
+const DATE_RE=/^\d{4}-\d\d-\d\d$/;
+/* a cloud copy or a backup file may be incomplete: bring it to a shape every screen can draw */
+function normalize(o){
+  const s=Object.assign(blank(),o&&typeof o==="object"?o:{});
+  for(const k of ["payments","debts","tasks","events","plog","bank"])s[k]=(Array.isArray(s[k])?s[k]:[]).filter(x=>x&&typeof x==="object"&&x.id);
+  s.hiddenHol=Array.isArray(s.hiddenHol)?s.hiddenHol:[];
+  s.hb=s.hb&&typeof s.hb==="object"&&!Array.isArray(s.hb)?s.hb:{};
+  for(const p of s.payments){if(!DATE_RE.test(p.start))p.start=todayKey();if(!Array.isArray(p.paid))p.paid=[];if(!KIND[p.kind])p.kind="bill";if(!FREQ[p.freq])p.freq="month";p.amount=+p.amount||0}
+  for(const d of s.debts){d.amount=+d.amount||0;d.paid=+d.paid||0;if(!Array.isArray(d.log))d.log=[]}
+  for(const x of s.tasks)if(!DATE_RE.test(x.date))x.date=todayKey();
+  s.events=s.events.filter(e=>DATE_RE.test(e.date));
+  if(!(s.rate>0))s.rate=1;
+  if(!CURRENCIES.includes(s.currency))s.currency="₴";
+  return s;
+}
+const CURRENCIES=["₴","$","€","zł","£"];
+const KIND={sub:"Подписка",bill:"Регулярный платёж",loan:"Оплата частями"};
+const FREQ={month:"раз в месяц",week:"раз в неделю",quarter:"раз в квартал",year:"раз в год",once:"один раз"};
 let state=blank();
-try{const raw=localStorage.getItem(LS);if(raw){state=Object.assign(blank(),JSON.parse(raw));syncPts()}}catch(e){}
+try{const raw=localStorage.getItem(LS);if(raw){state=normalize(JSON.parse(raw));syncPts()}}catch(e){}
 let ui={tab:"home",payFilter:"all",debtFilter:"out",calY:new Date().getFullYear(),calM:new Date().getMonth(),calSel:todayKey(),taskView:"list",payView:"list",monRange:"6",monSel:null,ptsRange:"7",ptsSel:null};
 try{const t=sessionStorage.getItem(LS+"-tab");if(t)ui.tab=t}catch(e){}
 
@@ -333,7 +389,19 @@ const CLOUD={
   privateCollection:"svoy_schet_users"
 };
 
-let FS=null,docRef=null,pushTimer=null,lastOk=0,lastErr="",cloudOn=false,cloudWhy="",lastSentJson="",cloudAt=-1; /* cloudAt: updatedAt of the last known cloud version, -1 = not read yet */
+let FS=null,docRef=null,pushTimer=null,retryTimer=null,pushing=false,lastOk=0,lastErr="",cloudOn=false,cloudWhy="";
+/* baseJson — the last cloud version this device has seen. Comparing with it shows what was changed here
+   and what was changed on another device, so both sets of edits survive. inflight — a version being sent now. */
+let baseJson="",baseAt=-1,inflight="";
+function setBase(j){
+  baseJson=j;try{baseAt=JSON.parse(j).updatedAt||0}catch(e){baseAt=-1}
+  try{localStorage.setItem(LS+"-base",JSON.stringify({p:docRef.path,j}))}catch(e){try{localStorage.removeItem(LS+"-base")}catch(_){}}
+}
+function loadBase(){
+  baseJson="";baseAt=-1;inflight="";
+  try{const b=JSON.parse(localStorage.getItem(LS+"-base")||"null");if(b&&b.p===docRef.path&&b.j){baseAt=JSON.parse(b.j).updatedAt||0;baseJson=b.j}}catch(e){}
+}
+const dirty=()=>baseJson?(state.updatedAt||0)!==baseAt:(state.updatedAt||0)>0;
 function setSync(kind,text){const el=$("#sync");el.className="sync "+kind;el.querySelector("span").textContent=text;if(kind==="ok"){lastOk=Date.now();lastErr=""}else if(kind==="err")lastErr=text;const st=$("#cloud-status");if(st)st.innerHTML=cloudStatusHtml()}
 function cloudStatusHtml(){
   const t=lastOk?new Date(lastOk).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}):"";
@@ -341,28 +409,94 @@ function cloudStatusHtml(){
   if(lastErr)return `<span class="chip red">Нет синхронизации</span> ${esc(cloudWhy||lastErr)}${t?` Последний раз всё сохранилось в ${t}.`:""}`;
   return lastOk?`<span class="chip green">Облако подключено</span> Синхронизировано в ${t}.`:`<span class="chip gold">Подключаюсь…</span>`;
 }
-function cacheLocal(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
-function commit(){syncRep();syncPts();state.updatedAt=Date.now();cacheLocal();if(cloudOn){setSync("busy",navigator.onLine===false?"Сохраню, когда появится сеть":"Сохраняю…");clearTimeout(pushTimer);pushTimer=setTimeout(push,700)}render()}
+let cacheWarned=false;
+function cacheLocal(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){if(!cacheWarned){cacheWarned=true;setTimeout(()=>toast("Браузер не даёт сохранить данные на устройстве"),0)}}}
+function commit(){memo.clear();syncRep();syncPts();state.updatedAt=Math.max(Date.now(),(state.updatedAt||0)+1);cacheLocal();if(cloudOn){if(navigator.onLine===false)offline();else{setSync("busy","Сохраняю…");schedulePush(700)}}render()}
 /* automatic changes (moving unfinished tasks to today): save here and redraw, but keep updatedAt,
    otherwise a stale copy would look newer than the cloud and overwrite edits from another device */
-function settle(){syncRep();syncPts();cacheLocal();render()}
+function settle(){memo.clear();syncRep();syncPts();cacheLocal();render()}
 function errText(e){
   const c=e&&e.code||"";
   if(c.includes("permission-denied")){cloudWhy="Firebase не пускает к данным. Войди через Google или проверь правила в Firestore → Rules.";return"Нет доступа"}
   if(c.includes("unavailable")){cloudWhy="Нет связи с Firebase. Изменения сохранятся, когда появится интернет.";return"Нет связи"}
   cloudWhy="Ошибка Firebase: "+(c||"неизвестная");return"Ошибка облака";
 }
+function offline(){cloudWhy="Нет интернета. Всё сохраняется на этом устройстве и уйдёт в облако, когда появится сеть.";setSync("err","Нет сети")}
+function schedulePush(ms){clearTimeout(pushTimer);pushTimer=setTimeout(push,ms)}
+/* three-way merge: b — common base, l — this device, r — cloud, mine — this device was edited later */
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const isObj=v=>v&&typeof v==="object"&&!Array.isArray(v);
+function mergeVal(b,l,r,mine){
+  if(same(l,b))return r;if(same(r,b)||same(l,r))return l;
+  if(l===undefined)return r;if(r===undefined)return l;   /* edited on one side, deleted on the other → keep the edit */
+  if(isObj(l)&&isObj(r)){
+    const B=isObj(b)?b:{},o={};
+    for(const k of new Set([...Object.keys(l),...Object.keys(r)])){const v=k==="log"?undefined:k==="paid"&&Array.isArray(l[k])?mergeSet(B[k],l[k],r[k]):mergeVal(B[k],l[k],r[k],mine);if(v!==undefined)o[k]=v}
+    if(l.log||r.log){const w=same(l.log,B.log)?r:same(r.log,B.log)?l:mine?l:r;o.log=w.log;o.paid=w.paid} /* debt: history and sum go together */
+    return o;
+  }
+  return mine?l:r;
+}
+function mergeSet(b,l,r){const B=new Set(b||[]),L=new Set(l||[]),Q=new Set(r||[]);return [...new Set([...L,...Q])].filter(x=>B.has(x)?L.has(x)&&Q.has(x):true)}
+function mergeList(b,l,r,mine){
+  const m=a=>new Map((a||[]).map(x=>[x.id,x])),B=m(b),L=m(l),Q=m(r),out=[];
+  for(const id of new Set([...L.keys(),...Q.keys()])){const v=mergeVal(B.get(id),L.get(id),Q.get(id),mine);if(v!==undefined)out.push(v)}
+  return out;
+}
+function mergeState(b,l,r){
+  const mine=(l.updatedAt||0)>=(r.updatedAt||0),o={};
+  for(const k of new Set([...Object.keys(l),...Object.keys(r)])){
+    if(k==="hiddenHol")o[k]=mergeSet(b[k],l[k],r[k]);
+    else if(["payments","debts","tasks","events","plog","bank"].includes(k))o[k]=mergeList(b[k],l[k],r[k],mine);
+    else{const v=mergeVal(b[k],l[k],r[k],mine);if(v!==undefined)o[k]=v}
+  }
+  o.bank.sort((x,y)=>x.d.localeCompare(y.d));
+  return o;
+}
+/* take a cloud version into account; edits made here stay and are sent by the next push */
+function absorb(rj){
+  if(rj===baseJson)return;
+  let remote;try{remote=normalize(JSON.parse(rj))}catch(e){return}
+  const lu=state.updatedAt||0,ru=remote.updatedAt||0;
+  if(rj===inflight||ru===lu){setBase(rj);return}
+  if(baseJson?dirty():lu>ru){
+    let b=blank();if(baseJson)try{b=normalize(JSON.parse(baseJson))}catch(e){}
+    state=normalize(mergeState(b,state,remote));state.updatedAt=Math.max(lu,ru)+1;
+  }else state=remote;
+  setBase(rj);applyLook();rollover();settle();
+}
+/* read and write in one transaction: a version saved meanwhile by another device is merged, not overwritten */
 async function push(){
-  pushTimer=null;if(!docRef)return;
-  const json=JSON.stringify(state);
-  if(json===lastSentJson){setSync("ok","В облаке");return}
-  try{await FS.setDoc(docRef,{state:json,updatedAt:state.updatedAt||Date.now(),v:1});lastSentJson=json;cloudAt=Math.max(cloudAt,JSON.parse(json).updatedAt||0);cloudWhy="";setSync("ok","В облаке")}
-  catch(e){setSync("err",errText(e))}
+  clearTimeout(pushTimer);clearTimeout(retryTimer);pushTimer=retryTimer=null;
+  if(!docRef||pushing)return;
+  const ref=docRef;let json="",failed=false;pushing=true;
+  try{
+    await FS.runTransaction(db,async tx=>{
+      const snap=await tx.get(ref);if(ref!==docRef)throw{code:"switched"};
+      const rj=snap.exists()?snap.data().state:"";
+      if(rj)absorb(rj);
+      json="";if(rj?!dirty():!state.updatedAt)return;
+      json=inflight=JSON.stringify(state);
+      tx.set(ref,{state:json,updatedAt:state.updatedAt||Date.now(),v:1});
+    });
+    if(ref===docRef){if(json)setBase(json);cloudWhy="";if(!dirty())setSync("ok","В облаке")}
+  }catch(e){
+    if(ref===docRef){failed=true;
+      if(navigator.onLine===false)offline();else setSync("err",errText(e));
+      if(!String(e&&e.code).includes("permission-denied"))retryTimer=setTimeout(push,20000)}
+  }
+  pushing=false;
+  if(!failed&&dirty()&&!pushTimer)schedulePush(300);
 }
 /* LS-private marks a device that moved to the personal storage: it must never fall back to the shared one */
 const isPrivate=()=>{try{return localStorage.getItem(LS+"-private")==="1"}catch(e){return false}};
 let AUTH=null,auth=null,db=null,unsub=null,account="";
+let starting=false;
 async function startCloud(){
+  if(starting||cloudOn)return;starting=true;
+  try{await connect()}finally{starting=false}
+}
+async function connect(){
   const c=CLOUD.firebase;
   if(!c.apiKey||!c.projectId){cloudWhy="В начале файла не указаны ключи Firebase. Данные хранятся только в этом браузере.";setSync("","Локально");return}
   setSync("busy","Подключаюсь…");
@@ -372,15 +506,15 @@ async function startCloud(){
     FS=F;AUTH=AU;
     const app=A.getApps().find(x=>x.name==="svoy-schet")||A.initializeApp(c,"svoy-schet");
     auth=AU.getAuth(app);await auth.authStateReady();
-    try{db=F.initializeFirestore(app,{localCache:F.persistentLocalCache()})}catch(e){db=F.getFirestore(app)}
+    db=F.getFirestore(app); /* no second offline copy in IndexedDB: the data is already kept in localStorage */
     const u=auth.currentUser;
     if(u&&!u.isAnonymous){openPrivate(u);return}
     if(isPrivate()){cloudWhy="Войди через Google, чтобы продолжить синхронизацию. Пока всё сохраняется на этом устройстве.";setSync("err","Нужен вход");return}
     await AU.signInAnonymously(auth);
     listen(F.doc(db,CLOUD.collection,CLOUD.space));
   }catch(e){
-    cloudOn=false;const code=e&&e.code||"";
-    cloudWhy=code.includes("operation-not-allowed")||code.includes("admin-restricted")?"Общее хранилище отключено. Войди через Google.":"Не удалось подключиться к Firebase. Проверь интернет и обнови страницу.";
+    cloudOn=false;const code=e&&e.code||"";if(navigator.onLine===false){offline();return}
+    cloudWhy=code.includes("operation-not-allowed")||code.includes("admin-restricted")?"Общее хранилище отключено. Войди через Google.":"Не удалось подключиться к Firebase. Подключусь снова, когда появится связь.";
     setSync("err","Нет облака");
   }
 }
@@ -389,17 +523,21 @@ function openPrivate(u){
   account=u.email||"Google";listen(FS.doc(db,CLOUD.privateCollection,u.uid));
 }
 function listen(ref){
-  if(unsub)unsub();clearTimeout(pushTimer);pushTimer=null;
-  docRef=ref;cloudOn=true;cloudAt=-1;lastSentJson="";lastOk=0;
+  if(unsub)unsub();clearTimeout(pushTimer);clearTimeout(retryTimer);pushTimer=retryTimer=null;
+  docRef=ref;cloudOn=true;lastOk=0;loadBase();
   unsub=FS.onSnapshot(ref,snap=>{
-    if(snap.metadata.hasPendingWrites)return;
-    if(!snap.exists()){if(state.updatedAt)push();else setSync("ok","В облаке");return}
-    const d=snap.data();let remote;try{remote=JSON.parse(d.state)}catch(e){return}
-    const ru=remote.updatedAt||0,lu=state.updatedAt||0;cloudAt=ru;
-    if(ru>lu){state=Object.assign(blank(),remote);lastSentJson=d.state;applyLook();rollover();settle();setSync("ok","В облаке")}
-    else if(ru<lu){if(!pushTimer)push()}
-    else{lastSentJson=d.state;setSync("ok","В облаке")}
-  },e=>setSync("err",errText(e)));
+    if(ref!==docRef||snap.metadata.hasPendingWrites)return;
+    if(snap.metadata.fromCache){if(!lastOk)offline();return}
+    if(snap.exists())absorb(snap.data().state);
+    if(dirty()){if(!pushTimer&&!pushing)push()}
+    else if(!pushing){cloudWhy="";setSync("ok","В облаке")}
+  },e=>{if(ref===docRef){unsub=null;setSync("err",errText(e))}});
+}
+/* back online or back to the app: finish connecting, restart a stopped listener, send what is waiting */
+function wakeCloud(){
+  if(navigator.onLine===false)return;
+  if(!cloudOn){if(!(isPrivate()&&auth&&!auth.currentUser))startCloud();return}
+  if(!unsub&&docRef)listen(docRef);else if(dirty()||lastErr)push();
 }
 async function googleIn(){
   if(!auth){toast("Нет связи с Firebase, попробуй позже");return}
@@ -412,7 +550,16 @@ async function googleIn(){
     toast(m);
   }
 }
-window.addEventListener("online",()=>{if(cloudOn&&cloudAt>=0&&(state.updatedAt||0)>cloudAt)push()});
+window.addEventListener("online",wakeCloud);
+window.addEventListener("offline",()=>{if(cloudOn)offline()});
+/* the app is being closed or hidden: do not wait for the 0.7 s delay */
+const flush=()=>{if(pushTimer)push()};
+window.addEventListener("pagehide",flush);
+/* the same app open in another tab */
+window.addEventListener("storage",e=>{
+  if(e.key!==LS||!e.newValue)return;
+  try{const o=JSON.parse(e.newValue);if((o.updatedAt||0)>(state.updatedAt||0)){state=normalize(o);memo.clear();applyLook();render()}}catch(_){}
+});
 
 /* ---------- install as app ---------- */
 let installEvt=null;
@@ -450,8 +597,6 @@ function applyLook(){
 applyLook();
 
 /* ---------- payments ---------- */
-const KIND={sub:"Подписка",bill:"Регулярный платёж",loan:"Оплата частями"};
-const FREQ={month:"раз в месяц",week:"раз в неделю",quarter:"раз в квартал",year:"раз в год",once:"один раз"};
 function nthDue(p,i){
   if(p.freq==="once")return i===0?p.start:null;
   if(p.freq==="week")return addDays(p.start,7*i);
@@ -460,42 +605,95 @@ function nthDue(p,i){
   return key(new Date(y,m,Math.min(s.getDate(),dim(y,m))));
 }
 const maxCount=p=>p.kind==="loan"?Math.max(1,p.parts|0):p.freq==="once"?1:5000;
-const isPaid=(p,o)=>(p.kind==="loan"&&o.i<(p.prePaid|0))||(p.paid||[]).includes(o.k);
+/* results that many screens ask for repeatedly; cleared on every change of data */
+const memo=new Map();
+function inf(p){
+  let m=memo.get(p);
+  if(!m){const a=p.paid||[];m={set:new Set(a),last:a.reduce((x,y)=>y>x?y:x,"")};memo.set(p,m)}
+  return m;
+}
+const isPaid=(p,o)=>(p.kind==="loan"&&o.i<(p.prePaid|0))||inf(p).set.has(o.k);
+const paidSum=(p,k)=>p.sums&&p.sums[k]!=null?p.sums[k]:p.amount;
 const floorKey=p=>p.kind==="loan"?"0000-00-00":(p.trackFrom||p.start);
+/* number of the first occurrence that can fall on or after the date, so years of history are not walked through */
+function firstI(p,from){
+  if(from<=p.start||p.freq==="once")return 0;
+  if(p.freq==="week")return Math.floor(diffDays(p.start,from)/7);
+  const a=parse(p.start),b=parse(from),step=p.freq==="quarter"?3:p.freq==="year"?12:1;
+  return Math.max(0,Math.floor(((b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth())/step));
+}
 function occ(p,from,to){
-  const out=[],max=maxCount(p);
-  for(let i=0;i<max;i++){const k=nthDue(p,i);if(!k||k>to||(p.end&&k>p.end))break;if(k>=from)out.push({k,i})}
+  const out=[],max=maxCount(p),m=inf(p),stop=p.end&&(m.last>p.end?m.last:p.end);
+  for(let i=firstI(p,from);i<max;i++){const k=nthDue(p,i);if(!k||k>to||(stop&&k>stop))break;
+    if(k>=from&&!(p.end&&k>p.end&&!m.set.has(k)))out.push({k,i})}
   return out;
 }
-function paidCount(p){let c=0;for(const o of occ(p,"0000-00-00","9999-12-31"))if(isPaid(p,o))c++;return c}
+/* what really counts between two dates: everything since tracking began plus everything paid */
+const live=(p,from,to)=>occ(p,from,to).filter(o=>o.k>=floorKey(p)||isPaid(p,o));
+function paidCount(p){const m=inf(p);if(m.cnt==null){m.cnt=0;for(const o of occ(p,"0000-00-00","9999-12-31"))if(isPaid(p,o))m.cnt++}return m.cnt}
 function nextDue(p){
-  const lim=addDays(todayKey(),800),f=floorKey(p);
-  for(const o of occ(p,"0000-00-00",lim)){if(o.k>=f&&!isPaid(p,o))return o}
-  return null;
+  const m=inf(p);if(m.next!==undefined)return m.next;
+  const f=floorKey(p),max=maxCount(p);m.next=null;
+  for(let i=p.kind==="loan"?0:firstI(p,f);i<max;i++){const k=nthDue(p,i);if(!k||(p.end&&k>p.end))break;if(k>=f&&!isPaid(p,{k,i})){m.next={k,i};break}}
+  return m.next;
 }
 const finished=p=>!nextDue(p);
+/* start date or frequency changed: move «paid» marks to the new dates of the same periods.
+   Marks without a matching date go to p.old, so the statistics keep them */
+function reschedule(p,was){
+  memo.clear();
+  const max=maxCount(p),good=k=>{for(let i=firstI(p,k);i<Math.min(max,firstI(p,k)+2);i++)if(nthDue(p,i)===k)return true;return false};
+  const paid=(p.paid||[]).slice().sort(),keep=paid.filter(good),taken=new Set(keep),sums={};let lost=[];
+  const sumOf=k=>p.sums&&p.sums[k]!=null?p.sums[k]:was.amount,put=(k,n)=>{taken.add(n);sums[n]=sumOf(k)};
+  for(const k of keep)sums[k]=sumOf(k);
+  for(const k of paid){if(sums[k]!=null&&keep.includes(k))continue;
+    let i=-1;
+    if(p.freq===was.freq){
+      if(p.freq==="once")i=0;
+      else if(p.freq==="week")i=Math.round(diffDays(p.start,k)/7);
+      else{const a=parse(p.start),b=parse(k);i=Math.floor(((b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth())/(p.freq==="quarter"?3:p.freq==="year"?12:1))}
+    }
+    const n=i>=0&&i<max?nthDue(p,i):null;
+    if(n&&!taken.has(n))put(k,n);else lost.push(k);
+  }
+  if(p.kind==="loan"&&lost.length){
+    for(let i=p.prePaid|0;i<max&&lost.length;i++){const n=nthDue(p,i);if(!taken.has(n))put(lost.shift(),n)}
+  }
+  if(lost.length)p.old=(p.old||[]).concat(lost.map(k=>({k,a:sumOf(k)})));
+  p.paid=[...taken].sort();p.sums=sums;memo.clear();
+}
 function monthlyEq(p){
-  if(finished(p)||p.freq==="once")return 0;
+  if(finished(p)||p.freq==="once"||(p.end&&p.end<=todayKey()))return 0;
   return p.freq==="week"?p.amount*52/12:p.freq==="quarter"?p.amount/3:p.freq==="year"?p.amount/12:p.amount;
 }
 function loanLeft(p){return p.kind!=="loan"?0:Math.max(0,(p.parts-paidCount(p)))*p.amount}
 function monthStats(y,m){
   const from=key(new Date(y,m,1)),to=key(new Date(y,m,dim(y,m)));let total=0,paid=0,items=[];
-  for(const p of state.payments){for(const o of occ(p,from,to)){if(o.k<floorKey(p))continue;total+=p.amount;const pd=isPaid(p,o);if(pd)paid+=p.amount;items.push({p,o,pd})}}
+  for(const p of state.payments){
+    for(const o of live(p,from,to)){const pd=isPaid(p,o),a=pd?paidSum(p,o.k):p.amount;total+=a;if(pd)paid+=a;items.push({p,o,pd})}
+    for(const h of p.old||[])if(h.k>=from&&h.k<=to){total+=h.a;paid+=h.a}
+  }
   const t=todayKey(),isCur=t>=from&&t<=to;
   for(const d of state.debts){
     if(d.dir!=="out"||!d.due)continue;
     const left=debtLeft(d),paidIn=(d.log||[]).filter(l=>l.d>=from&&l.d<=to).reduce((a,l)=>a+l.a,0);
-    const dueIn=d.due>=from&&d.due<=to,overdue=isCur&&d.due<from&&left>0;
+    const dueIn=d.due>=from&&d.due<=to,overdue=isCur&&d.due<from&&(left>0||paidIn>0);
     if(dueIn||overdue){total+=left+paidIn;paid+=paidIn}
   }
-  return{total,paid,items};
+  return{total:round2(total),paid:round2(paid),items};
 }
 function togglePaid(id,k){
-  const p=state.payments.find(x=>x.id===id);if(!p)return;p.paid=p.paid||[];
-  p.sums=p.sums||{};  /* sum at the moment of payment, so a later price change does not rewrite history */
-  const i=p.paid.indexOf(k);if(i>=0){p.paid.splice(i,1);delete p.sums[k]}else{p.paid.push(k);p.sums[k]=p.amount}
-  commit();toast(i>=0?"Отметка снята":"Оплата отмечена");
+  const p=state.payments.find(x=>x.id===id);if(!p)return;
+  const was={paid:(p.paid||[]).slice(),sums:clone(p.sums||{}),prePaid:p.prePaid};
+  p.paid=was.paid.slice();p.sums=clone(was.sums);  /* sum at the moment of payment, so a later price change does not rewrite history */
+  const on=p.paid.includes(k),pre=!on&&p.kind==="loan"?occ(p,k,k).find(o=>o.i<(p.prePaid|0)):null;
+  if(on){p.paid=p.paid.filter(x=>x!==k);delete p.sums[k]}
+  else if(pre){ /* a part from «Уже оплачено частей»: the later ones stay paid, each with its own mark */
+    for(let i=pre.i+1;i<p.prePaid;i++){const d=nthDue(p,i);if(!p.paid.includes(d))p.paid.push(d)}
+    p.prePaid=pre.i}
+  else{p.paid.push(k);p.sums[k]=p.amount}
+  commit();
+  toast(on||pre?"Отметка снята":`Оплачено: ${p.name}`,{undo:()=>{const q=state.payments.find(x=>x.id===id);if(!q)return;Object.assign(q,clone(was));commit();toast("Отменено")}});
 }
 function upcomingPayments(days){
   const t=todayKey(),lim=addDays(t,days),out=[];
@@ -504,7 +702,7 @@ function upcomingPayments(days){
 }
 
 /* ---------- debts ---------- */
-const debtLeft=d=>Math.max(0,d.amount-(d.paid||0));
+const debtLeft=d=>Math.max(0,round2(d.amount-(d.paid||0)));
 function debtTotals(){
   let out=0,inn=0;for(const d of state.debts){if(d.dir==="out")out+=debtLeft(d);else inn+=debtLeft(d)}
   let loans=0;for(const p of state.payments)loans+=loanLeft(p);
@@ -659,7 +857,6 @@ function sharePts(){
 /* ---------- piggy bank ----------
    state.bank — движения копилки: {id, d день, p списанные баллы, m деньги}.
    Перевод: p>0, m>0. Деньги взяты из копилки: p=0, m<0. state.rate — сколько денег стоит один балл. */
-const round2=v=>Math.round(v*100)/100;
 const ptsLeft=()=>ptsSum(state.plog)-ptsSum(state.bank);
 const bankSum=()=>round2(state.bank.reduce((s,b)=>s+b.m,0));
 function vBank(){
@@ -677,7 +874,7 @@ function vBank(){
   ${left<0?`<div class="banner">Списано больше, чем заработано: у выполненных дел потом сняли баллы. Новые баллы сначала закроют эту разницу.</div>`:""}
   <div class="actions" style="margin-top:12px"><button class="btn pri grow" style="min-height:46px" data-act="bank-in" ${left>0?"":"disabled"}>Перевести баллы в деньги</button>${sum>0?`<button class="btn ghost" data-act="bank-out">Взять деньги</button>`:""}</div>
   <h2 class="sec">История</h2>
-  ${rows.length?`<div class="list">${rows.slice(0,ui.bankAll?rows.length:20).map(b=>`<div class="item tap" data-act="bank-edit" data-id="${b.id}"><div class="main"><div class="t">${b.m>0?"В копилку":"Взято из копилки"}</div><div class="m"><span>${fmtDate(b.d)} ${b.d.slice(0,4)}</span>${b.p?`<span>списано ${ptsW(b.p)}</span>`:""}</div></div><div class="amt" style="color:${b.m>0?"var(--accent)":"var(--owe)"}">${b.m>0?"+":"−"}${money(Math.abs(b.m))}</div></div>`).join("")}</div>${rows.length>20&&!ui.bankAll?`<button class="btn ghost" style="margin-top:10px" data-act="bank-all">Показать все: ${rows.length}</button>`:""}`
+  ${rows.length?`<div class="list">${rows.slice(0,ui.bankAll?rows.length:20).map(b=>`<div class="item tap" data-act="bank-edit" data-id="${b.id}"><div class="main"><div class="t">${b.m>0?"В копилку":"Взято из копилки"}</div><div class="m"><span>${fmtDate(b.d)}</span>${b.p?`<span>списано ${ptsW(b.p)}</span>`:""}</div></div><div class="amt" style="color:${b.m>0?"var(--accent)":"var(--owe)"}">${b.m>0?"+":"−"}${money(Math.abs(b.m))}</div></div>`).join("")}</div>${rows.length>20&&!ui.bankAll?`<button class="btn ghost" style="margin-top:10px" data-act="bank-all">Показать все: ${rows.length}</button>`:""}`
   :`<div class="empty"><b>Переводов пока не было.</b>Выполняй дела, переводи баллы в деньги и откладывай эту сумму в свою копилку.</div>`}`;
 }
 function addBank(e,msg){
@@ -715,7 +912,7 @@ function sheetBankOut(){
 }
 function sheetBankEntry(b){
   openSheet(b.m>0?"Перевод в копилку":"Взято из копилки",`
-    <p class="note">${fmtDate(b.d)} ${b.d.slice(0,4)}: ${money(Math.abs(b.m))}${b.p?`, списано ${ptsW(b.p)}`:""}.</p>
+    <p class="note">${fmtDate(b.d)}: ${money(Math.abs(b.m))}${b.p?`, списано ${ptsW(b.p)}`:""}.</p>
     <p class="note">${b.p?"Если отменить перевод, баллы снова станут доступны, а сумма уйдёт из копилки.":"Если удалить запись, сумма вернётся в копилку."}</p>
     <div class="actions"><button type="button" class="btn danger" data-act="bank-del" data-id="${b.id}">${b.p?"Отменить перевод":"Удалить запись"}</button><span class="grow"></span><button class="btn pri">Закрыть</button></div>`,()=>{});
 }
@@ -725,7 +922,10 @@ const CATS=[["sub","Подписки"],["bill","Регулярные плате�
 /* everything paid between two dates; payments count by due date, debts by the day money was given back */
 function spent(from,to){
   const out=[];
-  for(const p of state.payments)for(const o of occ(p,from,to))if(isPaid(p,o))out.push({c:p.kind,t:p.name,d:o.k,a:p.sums&&p.sums[o.k]!=null?p.sums[o.k]:p.amount});
+  for(const p of state.payments){
+    for(const o of occ(p,from,to))if(isPaid(p,o))out.push({c:p.kind,t:p.name,d:o.k,a:paidSum(p,o.k)});
+    for(const h of p.old||[])if(h.k>=from&&h.k<=to)out.push({c:p.kind,t:p.name,d:h.k,a:h.a});
+  }
   for(const d of state.debts)if(d.dir==="out")for(const l of d.log||[])if(l.d>=from&&l.d<=to)out.push({c:"debt",t:d.who,d:l.d,a:l.a});
   return out;
 }
@@ -741,8 +941,8 @@ function vMoney(){
   const firstI=cols.findIndex(c=>c.s>0),past=firstI<0?[]:cols.slice(firstI,-1);
   const sel=cols.find(c=>c.from===ui.monSel)||cols[n-1],best=cols.reduce((a,c)=>c.s>a.s?c:a,cols[0]);
   const cats=CATS.map(([k,l])=>({k,l,s:aSum(all.filter(e=>e.c===k))})).filter(c=>c.s);
-  const yr=kind=>state.payments.filter(p=>p.kind===kind&&!finished(p)).map(p=>({t:p.name,m:monthlyEq(p)})).filter(x=>x.m).sort((a,b)=>b.m-a.m);
-  const subs=yr("sub"),bills=yr("bill"),tot=a=>a.reduce((s,x)=>s+x.m,0);
+  const active=kind=>state.payments.filter(p=>p.kind===kind&&!finished(p)).map(p=>({t:p.name,m:monthlyEq(p)})).filter(x=>x.m).sort((a,b)=>b.m-a.m);
+  const subs=active("sub"),bills=active("bill"),tot=a=>a.reduce((s,x)=>s+x.m,0);
   const yTable=(title,a)=>a.length?`<h2 class="sec">${title}</h2><div class="card" style="margin-top:0"><table class="ptab"><thead><tr><th>Название</th><th>В месяц</th><th>В год</th></tr></thead><tbody>${a.map(x=>`<tr><td>${esc(x.t)}</td><td class="num">${money(x.m)}</td><td class="num">${money(x.m*12)}</td></tr>`).join("")}</tbody><tfoot><tr><td>Всего</td><td class="num">${money(tot(a))}</td><td class="num">${money(tot(a)*12)}</td></tr></tfoot></table></div>`:"";
   return `
   <section class="hero" style="margin-top:10px" aria-label="Подписки за год">
@@ -768,13 +968,18 @@ function vMoney(){
 }
 
 /* ---------- render ---------- */
+let lastHtml="";
 function render(){
   $("#today-lbl").textContent=fmtDateW(todayKey());
-  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===ui.tab));
+  document.querySelectorAll(".nav button").forEach(b=>{const on=b.dataset.tab===ui.tab;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   $("#fab-lbl").textContent={home:"Добавить",pay:"Платёж",debts:"Долг",cal:"Событие",tasks:"Дело"}[ui.tab];
-  const v=$("#view");
-  v.innerHTML=({home:vHome,pay:vPay,debts:vDebts,cal:vCal,tasks:vTasks}[ui.tab])();
+  const v=$("#view"),html=({home:vHome,pay:vPay,debts:vDebts,cal:vCal,tasks:vTasks}[ui.tab])();
   updateBadge();
+  if(html===lastHtml&&!v.querySelector("[data-busy]"))return; /* nothing new on this screen — leave the page alone */
+  /* keep keyboard focus on the same control after the redraw */
+  const f=document.activeElement,d=f&&v.contains(f)&&f.dataset.act?f.dataset:null;
+  v.innerHTML=lastHtml=html;
+  if(d){const n=[...v.querySelectorAll(`[data-act="${d.act}"]`)].find(x=>x.dataset.id===d.id&&x.dataset.k===d.k&&x.dataset.f===d.f);if(n)n.focus({preventScroll:true})}
 }
 /* ---------- app icon badge: overdue + due today payments, debts I owe, open tasks for today ---------- */
 function badgeCount(){
@@ -802,8 +1007,8 @@ function payRow(p,o,opts={}){
   if(p.kind==="loan")chips.push(`<span class="chip">${o.i+1} из ${p.parts}</span>`);
   return `<div class="item"><div class="date-badge"><b>${parse(o.k).getDate()}</b><span>${MSHORT[parse(o.k).getMonth()]}</span></div>
   <div class="main tap" data-act="edit-pay" data-id="${p.id}"><div class="t">${esc(p.name)}</div><div class="m"><span>${opts.rel?relDay(o.k):KIND[p.kind]}</span>${chips.join("")}</div></div>
-  <div class="amt">${money(p.amount)}</div>
-  <button class="btn sm ${pd?"paid":"pay"}" data-act="toggle-paid" data-id="${p.id}" data-k="${o.k}" aria-label="${pd?"Снять отметку":"Отметить оплату"}">${pd?ICON_CHECK+"Оплачено":"Оплатить"}</button></div>`;
+  <div class="end"><div class="amt">${money(pd?paidSum(p,o.k):p.amount)}</div>
+  <button class="btn sm ${pd?"paid":"pay"}" data-act="toggle-paid" data-id="${p.id}" data-k="${o.k}" aria-label="${pd?"Снять отметку":"Отметить оплату"}">${pd?ICON_CHECK+"Оплачено":"Оплатить"}</button></div></div>`;
 }
 function taskRow(x){
   const chips=[];
@@ -826,8 +1031,8 @@ function debtDueRow(d){
   const over=d.due<todayKey();
   return `<div class="item"><div class="date-badge"><b>${parse(d.due).getDate()}</b><span>${MSHORT[parse(d.due).getMonth()]}</span></div>
   <div class="main tap" data-act="edit-debt" data-id="${d.id}"><div class="t">Долг: ${esc(d.who)}</div><div class="m"><span>${relDay(d.due)}</span>${over?`<span class="chip red">просрочено</span>`:`<span class="chip">вернуть</span>`}</div></div>
-  <div class="amt">${money(debtLeft(d))}</div>
-  <button class="btn sm pay" data-act="repay" data-id="${d.id}">Отдать</button></div>`;
+  <div class="end"><div class="amt">${money(debtLeft(d))}</div>
+  <button class="btn sm pay" data-act="repay" data-id="${d.id}">Отдать</button></div></div>`;
 }
 function vHome(){
   const now=new Date(),ms=monthStats(now.getFullYear(),now.getMonth()),dt=debtTotals();
@@ -835,8 +1040,9 @@ function vHome(){
   const up=upcomingPayments(14).map(x=>({k:x.o.k,html:payRow(x.p,x.o,{rel:true})}))
     .concat(state.debts.filter(d=>d.dir==="out"&&d.due&&debtLeft(d)>0&&d.due<=addDays(todayKey(),14)).map(d=>({k:d.due,html:debtDueRow(d)})))
     .sort((a,b)=>a.k.localeCompare(b.k)).slice(0,8);
-  const t=todayKey(),tasks=state.tasks.filter(x=>x.date===t).sort((a,b)=>a.done-b.done);
-  const occs=upcomingOccasions(4);
+  const t=todayKey(),tasks=state.tasks.filter(x=>x.date===t).sort((a,b)=>a.done-b.done||(a.time||"").localeCompare(b.time||""));
+  const occs=upcomingOccasions(4),owers=new Set(state.debts.filter(d=>d.dir==="in"&&debtLeft(d)>0).map(d=>norm(d.who))).size;
+  const mStart=t.slice(0,8)+"01",late=round2(upcomingPayments(0).filter(x=>x.o.k<mStart).reduce((s,x)=>s+x.p.amount,0));
   const isEmpty=!state.payments.length&&!state.debts.length&&!state.tasks.length&&!state.events.length;
   return `
   ${isEmpty?`<div class="empty" style="margin-top:6px"><b>Здесь пока пусто.</b>Добавь первую подписку, долг или дело кнопкой «Добавить» внизу. Праздники в календаре уже есть.<button class="btn sm ghost" data-act="demo">Заполнить примером</button></div>`:""}
@@ -846,10 +1052,11 @@ function vHome(){
     <div class="big num">${money(ms.total)}</div></div>
     <div class="bar"><b style="width:${pct}%"></b></div>
     <div class="row"><span>Оплачено ${money(ms.paid)}</span><span>Осталось ${money(ms.total-ms.paid)}</span></div>
+    ${late?`<button class="late" data-act="goto" data-tab="pay"><span>Не оплачено с прошлых месяцев</span><span class="num">${money(late)}</span></button>`:""}
   </section>
   <div class="duo">
     <button class="tile owe" data-act="goto" data-tab="debts" data-f="out"><span class="lbl">Я должна</span><span class="v">${money(dt.out+dt.loans)}</span><span class="sub">${dt.loans?`из них рассрочки ${money(dt.loans)}`:"людям и по кредитам"}</span></button>
-    <button class="tile owed" data-act="goto" data-tab="debts" data-f="in"><span class="lbl">Мне должны</span><span class="v">${money(dt.inn)}</span><span class="sub">${state.debts.filter(d=>d.dir==="in"&&debtLeft(d)>0).length} ${plural(state.debts.filter(d=>d.dir==="in"&&debtLeft(d)>0).length,"человек","человека","человек")}</span></button>
+    <button class="tile owed" data-act="goto" data-tab="debts" data-f="in"><span class="lbl">Мне должны</span><span class="v">${money(dt.inn)}</span><span class="sub">${owers} ${plural(owers,"человек","человека","человек")}</span></button>
   </div>
   <h2 class="sec">Ближайшие платежи<button class="more" data-act="goto" data-tab="pay">Все</button></h2>
   ${up.length?`<div class="list">${up.map(x=>x.html).join("")}</div>`:`<div class="empty">На ближайшие две недели оплат нет.</div>`}
@@ -883,8 +1090,8 @@ function vPay(){
     const over=n&&n.k<todayKey();
     return `<div class="item"><div class="main tap" data-act="edit-pay" data-id="${p.id}"><div class="t">${esc(p.name)}</div>
       <div class="m">${left}${n?`<span${over?' style="color:var(--owe)"':""}>след. ${fmtDate(n.k)}</span>`:`<span class="chip green">${p.end?"отключено":"закрыто"}</span>`}</div></div>
-      <div class="amt">${money(p.amount)}</div>
-      ${n?`<button class="btn sm pay" data-act="toggle-paid" data-id="${p.id}" data-k="${n.k}">Оплатить</button>`:""}</div>`}).join("")}</div>`
+      <div class="end"><div class="amt">${money(p.amount)}</div>
+      ${n?`<button class="btn sm pay" data-act="toggle-paid" data-id="${p.id}" data-k="${n.k}">Оплатить</button>`:""}</div></div>`}).join("")}</div>`
   :`<div class="empty">${f==="done"?"Завершённых платежей пока нет.":"Пока ничего. Нажми «Платёж», чтобы добавить подписку, коммуналку или рассрочку."}</div>`}`;
 }
 function vDebts(){
@@ -902,8 +1109,8 @@ function vDebts(){
     const left=debtLeft(d),closed=left<=0,over=d.due&&d.due<todayKey()&&!closed;
     return `<div class="item ${closed?"done":""}"><div class="main tap" data-act="edit-debt" data-id="${d.id}"><div class="t">${esc(d.who)}</div>
     <div class="m">${d.note?`<span>${esc(d.note)}</span>`:""}${d.paid?`<span>${f==="out"?"отдано":"вернули"} ${money(d.paid)} из ${money(d.amount)}</span>`:""}${d.due?`<span class="chip ${over?"red":""}">до ${fmtDate(d.due)}</span>`:""}${closed?`<span class="chip green">закрыт</span>`:""}</div></div>
-    <div class="amt" style="color:${closed?"var(--muted)":f==="out"?"var(--owe)":"var(--accent)"}">${money(left)}</div>
-    ${closed?"":`<button class="btn sm pay" data-act="repay" data-id="${d.id}">${f==="out"?"Отдать":"Вернули"}</button>`}</div>`}).join("")}</div>`
+    <div class="end"><div class="amt" style="color:${closed?"var(--muted)":f==="out"?"var(--owe)":"var(--accent)"}">${money(left)}</div>
+    ${closed?"":`<button class="btn sm pay" data-act="repay" data-id="${d.id}">${f==="out"?"Отдать":"Вернули"}</button>`}</div></div>`}).join("")}</div>`
   :`<div class="empty">${f==="out"?"Ты никому не должна. Так держать.":"Тебе никто не должен."}</div>`}
   ${f==="out"&&loans.length?`<h2 class="sec">Оплата частями</h2><div class="list">${loans.map(p=>`<div class="item tap" data-act="edit-pay" data-id="${p.id}"><div class="main"><div class="t">${esc(p.name)}</div><div class="m"><span>${paidCount(p)} из ${p.parts} частей</span><span>по ${money(p.amount)}</span></div></div><div class="amt" style="color:var(--owe)">${money(loanLeft(p))}</div></div>`).join("")}</div>`:""}`;
 }
@@ -913,7 +1120,7 @@ function vCal(){
   const from=key(new Date(y,m,1-startOff)),to=addDays(from,41);
   const occMap={},payMap={},taskMap={};
   for(const yy of [y-1,y,y+1])for(const o of occasions(yy)){if(o.date>=from&&o.date<=to)(occMap[o.date]=occMap[o.date]||[]).push(o)}
-  for(const p of state.payments)for(const o of occ(p,from,to)){if(o.k>=floorKey(p))(payMap[o.k]=payMap[o.k]||[]).push({p,o})}
+  for(const p of state.payments)for(const o of live(p,from,to))(payMap[o.k]=payMap[o.k]||[]).push({p,o});
   for(const x of state.tasks)if(x.date>=from&&x.date<=to)(taskMap[x.date]=taskMap[x.date]||[]).push(x);
   for(const d of state.debts)if(d.due&&d.due>=from&&d.due<=to&&debtLeft(d)>0)(payMap[d.due]=payMap[d.due]||[]).push({debt:d});
   const repMap={};for(const o of repDays(from,to))(repMap[o.k]=repMap[o.k]||[]).push(o.x);
@@ -925,7 +1132,7 @@ function vCal(){
     const dots=[(payMap[k]||[]).length?'<i class="d-pay"></i>':"",(taskMap[k]||[]).some(x=>!x.done)||repMap[k]?'<i class="d-task"></i>':"",(occMap[k]||[]).length?'<i class="d-ev"></i>':""].join("");
     cells+=`<button class="day ${out?"out":""} ${[0,6].includes(d.getDay())?"wknd":""} ${k===t?"today":""} ${k===ui.calSel?"sel":""} ${hol?"hol":""}" data-act="cal-day" data-k="${k}" aria-label="${fmtDate(k)}">${d.getDate()}<span class="dots">${dots}</span></button>`;
   }
-  const s=ui.calSel,so=(occasions(parse(s).getFullYear()).filter(o=>o.date===s)),sp=state.payments.flatMap(p=>occ(p,s,s).filter(o=>o.k>=floorKey(p)).map(o=>({p,o}))),st=state.tasks.filter(x=>x.date===s),sr=repMap[s]||[],sd=state.debts.filter(d=>d.due===s&&debtLeft(d)>0);
+  const s=ui.calSel,so=(occasions(parse(s).getFullYear()).filter(o=>o.date===s)),sp=state.payments.flatMap(p=>live(p,s,s).map(o=>({p,o}))),st=state.tasks.filter(x=>x.date===s),sr=repMap[s]||[],sd=state.debts.filter(d=>d.due===s&&debtLeft(d)>0);
   const ups=upcomingOccasions(8);
   return `
   <div class="cal">
@@ -959,17 +1166,32 @@ function vTasks(){
 }
 
 /* ---------- sheet ---------- */
-let sheetSubmit=null;
-function openSheet(title,body,onSubmit,after){
-  $("#sheet-root").innerHTML=`<div class="backdrop" data-act="close-bg"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="grab"></div><h3>${esc(title)}</h3><form class="form" id="sheet-form" novalidate>${body}</form></div></div>`;
-  sheetSubmit=onSubmit;
+let sheetSubmit=null,sheetWas="",sheetFrom=null,leaveT=0;
+const formStr=()=>{const f=$("#sheet-form");return f?[...new FormData(f)].map(([k,v])=>k+"="+(typeof v==="string"?v:"")).join("&"):""};
+/* free: nothing to lose in this sheet (search, settings), it closes without a question */
+function openSheet(title,body,onSubmit,after,free){
+  if(!$("#sheet-root").firstChild)sheetFrom=document.activeElement;
+  $("#sheet-root").innerHTML=`<div class="backdrop" data-act="close-bg"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}" tabindex="-1"><div class="grab"></div><div class="sheet-head"><h3>${esc(title)}</h3><button type="button" class="sheet-x" data-act="leave-sheet" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><form class="form" id="sheet-form" novalidate>${body}</form></div></div>`;
+  sheetSubmit=onSubmit;leaveT=0;
   const f=$("#sheet-form");
   f.addEventListener("submit",e=>{e.preventDefault();if(sheetSubmit&&sheetSubmit(new FormData(f),f)!==false)closeSheet()});
   if(after)after(f);
+  sheetWas=free?null:formStr();
+  lockPage(true);
   histSheetOpen();
-  const first=f.querySelector("input:not([type=hidden]):not([type=radio]):not([type=checkbox])");if(first&&!first.value)setTimeout(()=>first.focus(),60);
+  const first=f.querySelector("input:not([type=hidden]):not([type=radio]):not([type=checkbox]):not([type=file])");
+  if(first&&!first.value)setTimeout(()=>first.focus(),60);else f.closest(".sheet").focus({preventScroll:true});
 }
-function closeSheet(fromPop){$("#sheet-root").innerHTML="";sheetSubmit=null;if(fromPop!==true)histSheetClose()}
+/* while a sheet is open the page behind it neither scrolls nor takes focus */
+function lockPage(on){document.documentElement.classList.toggle("lock",on);for(const s of [".app",".nav","#fab"])$(s).inert=on}
+function wipeSheet(){$("#sheet-root").innerHTML="";sheetSubmit=null;lockPage(false);if(sheetFrom&&sheetFrom.isConnected)sheetFrom.focus({preventScroll:true});sheetFrom=null}
+function closeSheet(fromPop){wipeSheet();if(fromPop!==true)histSheetClose()}
+/* something was typed → the first tap outside, ✕, Esc or «Назад» only warns */
+function mayLeave(){
+  if(sheetWas===null||formStr()===sheetWas||Date.now()<leaveT)return true;
+  leaveT=Date.now()+3000;toast("Не сохранено. Закрой ещё раз, чтобы выйти");return false;
+}
+const leaveSheet=()=>{if(mayLeave())closeSheet()};
 
 /* ---------- history: кнопка «Назад» ---------- */
 /* Каждая вкладка и открытая шторка — отдельная запись в истории.
@@ -979,12 +1201,13 @@ function saveScroll(){try{history.replaceState(Object.assign({},history.state,{y
 function histSheetOpen(){if(H.sheet)return;H.sheet=true;if(H.ign)H.want=true;else{saveScroll();history.pushState({tab:ui.tab,sheet:1},"")}}
 function histSheetClose(){if(!H.sheet)return;H.sheet=false;if(H.want){H.want=false;return}H.ign++;history.back()}
 function setTab(tab,push){
-  if(H.sheet){$("#sheet-root").innerHTML="";sheetSubmit=null;H.sheet=false;H.want=false;history.replaceState({tab},"")}
+  if(H.sheet){wipeSheet();H.sheet=false;H.want=false;history.replaceState({tab},"")}
   else if(push&&tab!==ui.tab){saveScroll();history.pushState({tab},"")}
   ui.tab=tab;try{sessionStorage.setItem(LS+"-tab",tab)}catch(_){}
 }
 function histInit(){
   try{
+    if(history.state&&history.state.tab){history.replaceState({tab:ui.tab},"");return} /* page reload: the entries are already there */
     history.replaceState({tab:"home",exit:1},"");
     history.pushState({tab:"home"},"");
     if(ui.tab!=="home")history.pushState({tab:ui.tab},"");
@@ -993,6 +1216,7 @@ function histInit(){
 addEventListener("popstate",e=>{
   if(H.ign){H.ign--;if(H.want){H.want=false;history.pushState({tab:ui.tab,sheet:1},"")}return}
   const st=e.state||{tab:"home"};
+  if(H.sheet&&!mayLeave()){history.pushState({tab:ui.tab,sheet:1},"");return}
   if(H.sheet){closeSheet(true);H.sheet=false;H.want=false}
   if(st.sheet){history.replaceState({tab:st.tab},"")}
   if(st.exit){
@@ -1020,7 +1244,7 @@ function removeWithUndo(list,id,msg){
 function repayDebt(id,a){
   const d=state.debts.find(x=>x.id===id);if(!d||!(a>0))return;
   const prevPaid=d.paid||0,prevLen=(d.log||[]).length;
-  d.paid=prevPaid+a;(d.log=d.log||[]).push({d:todayKey(),a});
+  a=round2(a);d.paid=round2(prevPaid+a);(d.log=d.log||[]).push({d:todayKey(),a});
   const closed=debtLeft(d)<=0;if(closed)haptic(15);
   commit();
   toast(closed?"Долг закрыт":"Записано",{undo:()=>{const x=state.debts.find(y=>y.id===id);if(!x)return;x.paid=prevPaid;x.log=(x.log||[]).slice(0,prevLen);commit();toast("Отменено")}});
@@ -1030,13 +1254,11 @@ async function shareText(title,text){
   try{await navigator.clipboard.writeText(text);toast("Текст скопирован");return}catch(e){}
   openSheet(title,`<textarea class="io" readonly style="font-family:var(--f-body);font-size:15px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface-2)">${esc(text)}</textarea><p class="note">Скопируй текст и отправь вручную.</p><div class="actions"><span class="grow"></span><button class="btn pri">Готово</button></div>`,()=>{});
 }
-async function shareDebt(d){
+function shareDebt(d){
   const left=debtLeft(d);
   const sum=d.paid?`осталось ${money(left)} из ${money(d.amount)}`:money(left);
   const text=`Привет! Напоминаю про долг: ${sum}${d.note?` (${d.note})`:""}.${d.due?` Договаривались вернуть до ${fmtDate(d.due)}.`:""} Спасибо!`;
-  if(navigator.share){try{await navigator.share({text});return}catch(e){if(e&&e.name==="AbortError")return}}
-  try{await navigator.clipboard.writeText(text);toast("Текст напоминания скопирован");return}catch(e){}
-  openSheet("Напоминание о долге",`<textarea class="io" readonly style="font-family:var(--f-body);font-size:15px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface-2)">${esc(text)}</textarea><p class="note">Скопируй текст и отправь вручную.</p><div class="actions"><span class="grow"></span><button class="btn pri">Готово</button></div>`,()=>{});
+  shareText("Напоминание о долге",text);
 }
 
 function sheetPay(p,pre){
@@ -1055,11 +1277,14 @@ function sheetPay(p,pre){
     <div class="actions">${isNew?"":delBtn("del-pay",p.id)}${!isNew&&!p.end&&p.kind!=="loan"&&p.freq!=="once"?`<button type="button" class="btn ghost" data-act="end-pay" data-id="${p.id}">Отключить</button>`:""}${!isNew&&p.end?`<button type="button" class="btn ghost" data-act="resume-pay" data-id="${p.id}">Возобновить</button>`:""}${isNew?"":`<button type="button" class="btn ghost" data-act="copy-pay" data-id="${p.id}">Скопировать</button>`}<span class="grow"></span><button class="btn pri">${isNew?"Добавить":"Сохранить"}</button></div>`,
   fd=>{
     const name=String(fd.get("name")).trim(),amount=num(fd.get("amount"));
-    if(!name||!amount){toast("Укажи название и сумму");return false}
+    if(!name||!(amount>0)){toast("Укажи название и сумму больше нуля");return false}
     const kind=fd.get("kind"),o=isNew?{id:uid(),paid:[],trackFrom:todayKey()}:state.payments.find(x=>x.id===p.id);
+    if(!o){toast("Этой записи уже нет: её удалили на другом устройстве");return}
+    const was={start:o.start,freq:o.freq,amount:o.amount};
     if(!isNew&&o.amount!==amount){o.sums=o.sums||{};for(const c of occ(o,"0000-00-00","9999-12-31"))if(isPaid(o,c)&&o.sums[c.k]==null)o.sums[c.k]=o.amount}
     Object.assign(o,{kind,name,amount,freq:kind==="loan"&&fd.get("freq")==="once"?"month":fd.get("freq"),start:fd.get("start")||todayKey(),note:String(fd.get("note")).trim()});
     if(kind==="loan"){o.parts=Math.max(1,parseInt(fd.get("parts"))||1);o.prePaid=Math.min(o.parts,Math.max(0,parseInt(fd.get("prePaid"))||0))}
+    if(!isNew&&(o.start!==was.start||o.freq!==was.freq))reschedule(o,was);
     if(isNew){if(o.start<o.trackFrom)o.trackFrom=o.start>addDays(todayKey(),-31)?o.start:todayKey();state.payments.push(o)}
     commit();toast(isNew?"Платёж добавлен":"Сохранено");
   },f=>{
@@ -1092,10 +1317,16 @@ function sheetDebt(d,dir){
     <div class="actions">${isNew?"":delBtn("del-debt",d.id)}${!isNew&&d.dir==="in"&&debtLeft(d)>0?`<button type="button" class="btn ghost" data-act="share-debt" data-id="${d.id}">Напомнить</button>`:""}<span class="grow"></span><button class="btn pri">${isNew?"Добавить":"Сохранить"}</button></div>`,
   fd=>{
     const who=String(fd.get("who")).trim(),amount=num(fd.get("amount"));
-    if(!who||!amount){toast("Укажи, кто, и сумму");return false}
+    if(!who||!(amount>0)){toast("Укажи, кто, и сумму больше нуля");return false}
     const o=isNew?{id:uid(),paid:0,log:[],created:todayKey()}:state.debts.find(x=>x.id===d.id);
+    if(!o){toast("Этой записи уже нет: её удалили на другом устройстве");return}
     Object.assign(o,{dir:fd.get("dir"),who,amount,due:fd.get("due")||"",note:String(fd.get("note")).trim()});
-    if(!isNew)o.paid=Math.min(amount,Math.max(0,num(fd.get("paid"))));
+    if(!isNew){ /* keep the history equal to «Уже возвращено» */
+      const np=Math.min(amount,Math.max(0,num(fd.get("paid"))));let diff=round2(np-(o.paid||0));
+      o.log=(o.log||[]).map(l=>Object.assign({},l));
+      if(diff>0)o.log.push({d:todayKey(),a:diff});
+      while(diff<0&&o.log.length){const l=o.log[o.log.length-1],cut=Math.min(l.a,-diff);l.a=round2(l.a-cut);diff=round2(diff+cut);if(l.a<=0)o.log.pop()}
+      o.paid=np}
     if(isNew)state.debts.push(o);ui.debtFilter=o.dir;commit();toast(isNew?"Долг записан":"Сохранено");
   });
 }
@@ -1130,6 +1361,7 @@ function sheetTask(x,date){
     <div class="actions">${isNew?"":delBtn("del-task",x.id)}${!isNew&&!x.done?`<button type="button" class="btn ghost" data-act="task-tomorrow" data-id="${x.id}">На завтра</button>`:""}${!isNew&&!x.done&&x.rep?`<button type="button" class="btn ghost" data-act="task-skip" data-id="${x.id}">Пропустить</button>`:""}<span class="grow"></span><button class="btn pri">${isNew?"Добавить":"Сохранить"}</button></div>`,
   fd=>{const title=String(fd.get("title")).trim();if(!title){toast("Напиши, что сделать");return false}
     const o=isNew?{id:uid(),done:false,moved:0}:state.tasks.find(t=>t.id===x.id);
+    if(!o){toast("Этой записи уже нет: её удалили на другом устройстве");return}
     const nd=fd.get("date")||todayKey();if(!isNew&&nd!==o.date){o.moved=0;o.from=null}
     Object.assign(o,{title,date:nd,time:fd.get("time")||"",pts:toPts(fd.get("pts"))});
     if(!o.done){
@@ -1163,7 +1395,7 @@ function budgetEditor(items){
   <div class="total-line" style="margin-top:6px"><span>Итого</span><span class="num" id="btotal"></span></div><p class="note" id="bsave"></p></div>`;
 }
 const bRow=i=>`<div class="brow"><input name="bn" placeholder="Статья" value="${esc(i.n)}" aria-label="Статья расходов"><input name="ba" inputmode="decimal" placeholder="0" value="${i.a===""?"":i.a}" aria-label="Сумма"><button type="button" data-act="bdel" aria-label="Убрать строку">✕</button></div>`;
-function readBudget(fd){const n=fd.getAll("bn"),a=fd.getAll("ba"),out=[];n.forEach((x,i)=>{x=String(x).trim();const v=num(a[i]);if(x||v)out.push({n:x||"Прочее",a:v})});return out}
+function readBudget(fd){const n=fd.getAll("bn"),a=fd.getAll("ba"),out=[];n.forEach((x,i)=>{x=String(x).trim();const v=Math.max(0,num(a[i]));if(x||v)out.push({n:x||"Прочее",a:v})});return out}
 function wireBudget(f,date){
   const upd=()=>{const items=readBudget(new FormData(f)),s=items.reduce((t,i)=>t+i.a,0);$("#btotal").textContent=money(s);
     const d=date?diffDays(todayKey(),typeof date==="function"?date():date):0,w=Math.ceil(d/7);
@@ -1189,10 +1421,11 @@ function sheetEvent(e,date,occDate){
     <div class="actions">${isNew?"":delBtn("del-event",e.id)}<span class="grow"></span><button class="btn pri">${isNew?"Добавить":"Сохранить"}</button></div>`,
   fd=>{const title=String(fd.get("title")).trim();if(!title){toast("Напиши название");return false}
     const o=isNew?{id:uid()}:state.events.find(x=>x.id===e.id);
+    if(!o){toast("Этой записи уже нет: её удалили на другом устройстве");return}
     Object.assign(o,{title,date:fd.get("date")||todayKey(),kind:fd.get("kind"),yearly:!!fd.get("yearly"),budget:readBudget(fd)});
     if(isNew)state.events.push(o);commit();toast(isNew?"Событие добавлено":"Сохранено");},
   f=>{f.querySelector("[name=kind]").form.addEventListener("change",ev=>{if(ev.target.name==="kind"&&ev.target.value==="birthday")$("#f-eyear").checked=true});
-    wireBudget(f,()=>{const d=$("#f-edate").value||todayKey();if(!$("#f-eyear").checked)return d;const dd=parse(d),y=new Date().getFullYear();let k=key(new Date(y,dd.getMonth(),dd.getDate()));if(k<todayKey())k=key(new Date(y+1,dd.getMonth(),dd.getDate()));return k});});
+    wireBudget(f,()=>{const d=$("#f-edate").value||todayKey();if(!$("#f-eyear").checked)return d;const dd=parse(d),y=new Date().getFullYear();const on=y=>key(new Date(y,dd.getMonth(),Math.min(dd.getDate(),dim(y,dd.getMonth()))));return on(y)<todayKey()?on(y+1):on(y)});});
 }
 function sheetAddChooser(){
   openSheet("Что добавить?",`<div class="list" style="box-shadow:none;border:1px solid var(--line)">
@@ -1219,7 +1452,7 @@ function sheetSearch(){
   const q=ui.q||"";
   openSheet("Поиск",`${fld("Что найти",`<input type="search" name="q" id="f-q" value="${esc(q)}" autocomplete="off" enterkeyhint="search" placeholder="Название, имя или заметка">`)}<div id="sres">${searchHtml(q)}</div>`,
   ()=>{const i=$("#f-q");if(i)i.blur();return false},
-  ()=>{const i=$("#f-q");i.addEventListener("input",()=>{ui.q=i.value;$("#sres").innerHTML=searchHtml(i.value)});if(q)setTimeout(()=>{i.focus();i.select()},60)});
+  ()=>{const i=$("#f-q");i.addEventListener("input",()=>{ui.q=i.value;$("#sres").innerHTML=searchHtml(i.value)});if(q)setTimeout(()=>{i.focus();i.select()},60)},true);
 }
 /* ---------- home screen shortcuts: ./?new=pay | task | debt ---------- */
 function openLaunch(n){
@@ -1229,16 +1462,17 @@ function openLaunch(n){
 function sheetSettings(){
   const L=state.look||{};
   openSheet("Настройки",`
-    <div class="field"><span>Цветовая тема</span><div class="swatches">${PALETTES.map(([k,l,c])=>`<button type="button" class="sw ${(L.palette||"emerald")===k?"on":""}" data-act="pal" data-p="${k}">${k==="avocado"?`<i class="avo" style="background-image:${AVO_URI}"></i>`:`<i style="background:${c}"></i>`}${l}</button>`).join("")}</div></div>
+    <div class="field"><span>Цветовая тема</span><div class="swatches">${PALETTES.map(([k,l,c])=>`<button type="button" class="sw ${(L.palette||"emerald")===k?"on":""}" data-act="pal" data-p="${k}">${k==="avocado"?`<i class="avo" style="background-image:${esc(AVO_URI)}"></i>`:`<i style="background:${c}"></i>`}${l}</button>`).join("")}</div></div>
     <div class="field"><span>Оформление</span><div class="seg" style="margin:0;box-shadow:none;border:1px solid var(--line)">${MODES.map(([k,l])=>`<button type="button" class="${(L.mode||"auto")===k?"on":""}" data-act="mode" data-m="${k}">${l}</button>`).join("")}</div></div>
-    ${fld("Валюта",`<select name="cur" id="f-cur">${["₴","$","€","zł","£"].map(c=>`<option ${state.currency===c?"selected":""}>${c}</option>`).join("")}</select>`)}
+    ${fld("Валюта",`<select name="cur" id="f-cur">${CURRENCIES.map(c=>`<option ${state.currency===c?"selected":""}>${c}</option>`).join("")}</select>`)}
     <div class="field"><span>Облако</span><p class="note" id="cloud-status" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">${cloudStatusHtml()}</p>${cloudOn?`<p class="note">Каждое изменение сразу сохраняется в Firebase и появляется на всех устройствах, где открыто это приложение.</p>`:""}${account?`<p class="note">Личное хранилище: ${esc(account)}. Доступ к нему по твоему аккаунту Google.</p>`:CLOUD.firebase.apiKey?`<p class="note">${isPrivate()?"Вход не выполнен.":"Сейчас данные в общем хранилище, ключ от него виден в коде сайта. После входа они перейдут в личное."}</p><div class="actions" style="margin:0"><button type="button" class="btn pri" data-act="google">Войти через Google</button></div>`:""}</div>
     ${canInstall()?`<div class="field"><span>Приложение</span><div class="actions" style="margin:0"><button type="button" class="btn" data-act="install">Установить на устройство</button></div></div>`:""}
     <div class="field"><span>Резервная копия</span><div class="actions" style="margin:0"><button type="button" class="btn" data-act="export">Сохранить файл</button><label class="btn" style="cursor:pointer">Загрузить файл<input type="file" accept=".json,application/json" id="f-import" hidden></label></div></div>
     <div class="field"><span>Данные</span><div class="actions" style="margin:0"><button type="button" class="btn ghost" data-act="demo">Заполнить примером</button><button type="button" class="btn danger" data-act="reset" data-confirm="0">Стереть всё</button></div></div>
     <div class="actions"><span class="grow"></span><button class="btn pri">Готово</button></div>`,
-  fd=>{const c=fd.get("cur");if(c!==state.currency){state.currency=c;commit()}},
-  f=>{$("#f-import").addEventListener("change",ev=>{const file=ev.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.payments))throw 0;state=Object.assign(blank(),d);applyLook();rollover();commit();closeSheet();toast("Данные загружены")}catch(e){toast("Это не файл «Своего счёта»")}};r.readAsText(file)})});
+  ()=>{},
+  f=>{$("#f-cur").addEventListener("change",ev=>{state.currency=ev.target.value;commit()});
+    $("#f-import").addEventListener("change",ev=>{const file=ev.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.payments))throw 0;const next=normalize(d),snap=state;state=next;applyLook();rollover();commit();closeSheet();toast("Данные загружены",{undo:()=>{state=normalize(snap);applyLook();commit();toast("Вернулись прежние данные")}})}catch(e){toast("Это не файл «Своего счёта»")}};ev.target.value="";r.readAsText(file)})},true);
 }
 async function exportData(){
   const data=JSON.stringify(state,null,2),name=`svoy-schet-${todayKey()}.json`;
@@ -1247,6 +1481,7 @@ async function exportData(){
   try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast("Файл сохранён")}catch(e){toast("Не получилось сохранить файл")}
 }
 function demo(){
+  const snap=clone(state);
   const t=todayKey(),d=parse(t),y=d.getFullYear(),m=d.getMonth();
   const day=n=>key(new Date(y,m,Math.min(n,dim(y,m))));
   const tf=addDays(t,-40);
@@ -1262,16 +1497,19 @@ function demo(){
   state.events.push({id:uid(),title:"Пример: день рождения мамы",date:addDays(t,24),kind:"birthday",yearly:true,budget:[{n:"Подарок",a:2500},{n:"Цветы",a:600}]});
   state.tasks.push({id:uid(),title:"Пример: позвонить в банк",date:addDays(t,-1),done:false,moved:0,pts:10},{id:uid(),title:"Пример: купить продукты",date:t,done:false,moved:0,time:"18:30",pts:5});
   if(!state.hb.newyear)state.hb.newyear=[{n:"Подарки",a:4000},{n:"Праздничный стол",a:3500}];
-  rollover();commit();toast("Добавлены примеры, их можно удалить");
+  rollover();commit();toast("Добавлены примеры",{undo:()=>{state=normalize(snap);commit();toast("Примеры убраны")}});
 }
 
 /* ---------- events ---------- */
+/* where the press began: selecting text and releasing the mouse outside must not close the sheet */
+let downOn=null;
+document.addEventListener("pointerdown",e=>{downOn=e.target},true);
 document.addEventListener("click",e=>{
   const navb=e.target.closest(".nav button");
   if(navb){setTab(navb.dataset.tab,true);render();window.scrollTo({top:0});return}
   const el=e.target.closest("[data-act]");if(!el)return;
   const a=el.dataset.act,id=el.dataset.id;
-  if(a==="close-bg"){if(e.target===el)closeSheet();return}
+  if(a==="close-bg"){if(e.target===el&&downOn===el)leaveSheet();return}
   switch(a){
     case "fab":({home:sheetAddChooser,pay:()=>sheetPay(),debts:()=>sheetDebt(null,ui.debtFilter),cal:()=>sheetEvent(null,ui.calSel),tasks:()=>sheetTask()})[ui.tab]();break;
     case "new-pay":sheetPay();break;case "new-debt":sheetDebt();break;case "new-event":sheetEvent(null,todayKey());break;case "new-task":sheetTask();break;
@@ -1285,8 +1523,8 @@ document.addEventListener("click",e=>{
     case "edit-pay":sheetPay(state.payments.find(x=>x.id===id));break;
     case "copy-pay":{const p=state.payments.find(x=>x.id===id);if(p)sheetPay(null,{kind:p.kind,name:p.name,amount:p.amount,freq:p.freq,note:p.note||"",parts:p.parts||6,prePaid:0,start:todayKey()});break}
     case "del-pay":removeWithUndo("payments",id,"Платёж удалён");break;
-    case "end-pay":{const p=state.payments.find(x=>x.id===id);p.end=todayKey();commit();closeSheet();toast("Платёж отключён");break}
-    case "resume-pay":{const p=state.payments.find(x=>x.id===id);delete p.end;p.trackFrom=todayKey();commit();closeSheet();toast("Платёж возобновлён");break}
+    case "end-pay":{const p=state.payments.find(x=>x.id===id);if(!p){closeSheet();break}p.end=todayKey();commit();closeSheet();toast("Платёж отключён");break}
+    case "resume-pay":{const p=state.payments.find(x=>x.id===id);if(!p){closeSheet();break}delete p.end;p.trackFrom=todayKey();commit();closeSheet();toast("Платёж возобновлён");break}
     case "payf":ui.payFilter=el.dataset.f;render();break;
     case "debtf":ui.debtFilter=el.dataset.f;render();break;
     case "edit-debt":sheetDebt(state.debts.find(x=>x.id===id));break;
@@ -1301,7 +1539,8 @@ document.addEventListener("click",e=>{
       break}
     case "edit-task":sheetTask(state.tasks.find(t=>t.id===id));break;
     case "add-task-on":sheetTask(null,el.dataset.k);break;
-    case "task-tomorrow":{const x=state.tasks.find(t=>t.id===id);x.from=x.from||x.date;x.moved=(x.moved||0)+1;x.date=addDays(todayKey(),1);commit();closeSheet();toast("Перенесено на завтра");break}
+    case "task-tomorrow":{const x=state.tasks.find(t=>t.id===id);if(!x){closeSheet();break}const old=clone(x);x.from=x.from||x.date;x.moved=(x.moved||0)+1;x.date=addDays(todayKey(),1);commit();closeSheet();
+      toast("Перенесено на завтра",{undo:()=>{const y=state.tasks.find(t=>t.id===id);if(y){Object.assign(y,old);commit();toast("Отменено")}}});break}
     case "task-skip":{const x=state.tasks.find(t=>t.id===id);if(!x||!x.rep)break;const old=clone(x),t=todayKey();
       x.date=nextRep(x.rep,x.date>t?x.date:t);x.moved=0;x.from=null;commit();closeSheet();
       toast(`Следующий раз ${fmtDateW(x.date)}`,{undo:()=>{const y=state.tasks.find(t=>t.id===id);if(y){Object.assign(y,old);commit()}}});break}
@@ -1343,15 +1582,15 @@ document.addEventListener("click",e=>{
     case "export":exportData();break;
     case "pal":{state.look=Object.assign({},state.look,{palette:el.dataset.p});applyLook();commit();document.querySelectorAll(".sw").forEach(b=>b.classList.toggle("on",b===el));break}
     case "mode":{state.look=Object.assign({},state.look,{mode:el.dataset.m});applyLook();commit();el.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===el));break}
-    case "close-sheet":closeSheet();break;
+    case "leave-sheet":leaveSheet();break;
     case "install":closeSheet();doInstall();break;
     case "install-hide":try{localStorage.setItem(LS+"-noinstall","1")}catch(_){}render();toast("Установить можно в Настройках");break;
     case "demo":closeSheet();demo();break;
     case "reset":armDelete(el,()=>{const snap=clone(state),c=state.currency,lk=state.look;state=blank();state.currency=c;state.look=lk;commit();
-      toast("Все данные стёрты",{undo:()=>{state=Object.assign(blank(),snap);applyLook();commit();toast("Данные восстановлены")}})});break;
+      toast("Все данные стёрты",{undo:()=>{state=normalize(snap);applyLook();commit();toast("Данные восстановлены")}})});break;
   }
 });
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#sheet-root").innerHTML)closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#sheet-root").innerHTML)leaveSheet()});
 
 /* toast(msg) or toast(msg,{undo:fn}) — with undo it stays 5 s and shows «Отменить» */
 let toastT;
@@ -1359,23 +1598,27 @@ function toast(msg,opt){
   opt=opt||{};
   let t=$(".toast");if(!t){t=document.createElement("div");t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}
   t.innerHTML=`<span>${esc(msg)}</span>`;
-  if(opt.undo){const b=document.createElement("button");b.type="button";b.textContent="Отменить";
+  if(opt.undo){const b=document.createElement("button");b.type="button";b.textContent=opt.label||"Отменить";
     b.addEventListener("click",()=>{clearTimeout(toastT);t.remove();opt.undo()});t.appendChild(b)}
-  clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),opt.undo?5000:2200);
+  clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),opt.ms||(opt.undo?5000:2200));
 }
 
 /* day change watcher: tasks roll over at midnight */
 let lastDay=todayKey();
-setInterval(()=>{const t=todayKey();if(t!==lastDay){lastDay=t;rollover();settle()}},30000);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){const t=todayKey();if(t!==lastDay){lastDay=t;rollover();settle()}}});
+setInterval(()=>{if(document.hidden)return;const t=todayKey();if(t!==lastDay){lastDay=t;rollover();settle()}},30000);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)flush();else{wakeCloud();const t=todayKey();if(t!==lastDay){lastDay=t;rollover();settle()}}});
 
 let launch=null;
 try{launch=new URLSearchParams(location.search).get("new");if(launch)history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
 histInit();
 rollover();settle();
 if(launch)openLaunch(launch);
-startCloud();
-if("serviceWorker" in navigator&&canInstall())navigator.serviceWorker.register("sw.js").catch(()=>{});
+/* Firebase is large: draw the page first, then connect */
+requestAnimationFrame(()=>setTimeout(startCloud,0));
+/* on iPhone an installed app has its own storage, so the worker is registered there too */
+if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",e=>{
+  if(e.data&&e.data.type==="svoy-schet-update")toast("Вышла новая версия",{label:"Обновить",ms:15000,undo:()=>location.reload()})});
+if("serviceWorker" in navigator&&location.protocol==="https:"&&window.top===window)navigator.serviceWorker.register("sw.js").catch(()=>{});
 })();
 </script>
 </body></html>
